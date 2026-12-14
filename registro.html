@@ -149,6 +149,14 @@ nav svg{width:21px;height:21px}
 .done b{text-decoration:line-through;color:var(--mut)!important}
 .est{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mut);margin-top:2px;white-space:nowrap}.est i{width:8px;height:8px;border-radius:50%;background:#B9C3CF;flex:none}.est.on{color:var(--ok);font-weight:600}.est.on i{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
 .ond{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--card)}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:10px;padding-bottom:4px}.gal img{flex:none;width:min(70%,240px);aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;scroll-snap-align:start;cursor:zoom-in}
+.ths{display:flex;flex-wrap:wrap;gap:8px}.th{position:relative;width:72px;height:72px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;overflow:hidden}.th img{width:100%;height:100%;object-fit:contain}.th button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:rgba(11,45,79,.8);color:#fff;font-size:12px}.th.add{cursor:pointer;font-size:26px;color:var(--mid);border-style:dashed}
+.mpub{margin-top:8px;border:1px solid var(--line);border-radius:var(--r);padding:10px;background:#FBFCFE}
+.mrow{display:block;width:100%;text-align:left;padding:8px 0;border-top:1px solid var(--line)}.mrow:first-of-type{border-top:0}.mrow b{font:600 14.5px var(--h);color:var(--ink)}.mrow .mbar{margin-top:6px;height:16px}
+.meta{border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;margin-top:10px;background:linear-gradient(180deg,#fff,#FBFCFE)}.meta.done{border-color:var(--ok)}.meta .mt{font:700 17px var(--h);color:var(--pri);display:block}.meta h4{font:600 13px var(--h);color:var(--mid);margin:10px 0 2px}
+.mbar{position:relative;height:20px;border-radius:99px;background:var(--pri2);overflow:hidden;border:1px solid var(--line)}.mbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width 1.2s var(--ease)}.mbar .pr{background:repeating-linear-gradient(45deg,#EFDDB0 0 6px,#F7EBCB 6px 12px)}.mbar .ok{background:linear-gradient(90deg,#2F7A60,var(--ok));animation:grow 1.2s var(--ease)}.mbar .ok.full{background:linear-gradient(90deg,var(--ok),#5FB38F)}.mbar span{position:absolute;inset:0;display:grid;place-items:center;font:700 11.5px var(--h);color:var(--pri);text-shadow:0 0 3px #fff}
+.mbar.sm{height:7px;margin-top:5px}
+@keyframes grow{from{width:0}}
 .grid2.jst{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:820px){.grid2.jst{grid-template-columns:repeat(3,minmax(0,1fr))}}.jst .card{padding:10px 12px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;position:relative}.jst .card:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:var(--sh-2)}.jst .card:active{transform:scale(.97)}.jst .card[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c),var(--sh-2);background:color-mix(in srgb,var(--c) 7%,#fff)}.jst .fx{display:block;font-size:10.5px;font-weight:600;color:var(--c);margin-top:2px;line-height:1.2}.jst .mut{font-size:12px;line-height:1.25;display:block;min-height:2.5em}
 .av{width:38px;height:38px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font:700 13px var(--h);flex:none;border:1px solid var(--line)}
 /* etiquetas y estados */
@@ -347,8 +355,8 @@ const I={
 const kico=x=>{const t=String(x.t||'');const[k,c]=/^Cumpleaños/.test(t)?['cake','g']:/^Culto/.test(t)?['book','']:/^Tarea/.test(t)?['task','r']:/^Nuevo/.test(t)?['jov','k']:['cal',''];return`<span class="ico ${c}">${ic(k)}</span>`};
 const ic=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
 
-const S={chat:[],cpres:[],ofr:[],pres:[],anun:[],subs:[],com:[],jov:[],mov:[],tar:[],age:[],acts:[],votos:[],cultos:[],temas:[],cfg:{}};
-const COL={jovenes:'jov',mov:'mov',tareas:'tar',agenda:'age',acts:'acts',votos:'votos',cultos:'cultos',temas:'temas',config:'cfgA',comite:'com',anuncios:'anun',suscripciones:'subs',presencia:'pres',ofrendas:'ofr',chat:'chat',comite_presencia:'cpres'};
+const S={metas:[],mvot:[],chat:[],cpres:[],ofr:[],pres:[],anun:[],subs:[],com:[],jov:[],mov:[],tar:[],age:[],acts:[],votos:[],cultos:[],temas:[],cfg:{}};
+const COL={jovenes:'jov',mov:'mov',tareas:'tar',agenda:'age',acts:'acts',votos:'votos',cultos:'cultos',temas:'temas',config:'cfgA',comite:'com',anuncios:'anun',suscripciones:'subs',presencia:'pres',ofrendas:'ofr',chat:'chat',comite_presencia:'cpres',metas:'metas',meta_votos:'mvot'};
 let jf='todos',db=null,user=null,tab='inicio',finM=today().slice(0,7),calM=finM,tF='p',finSeg='mov',espSeg='cultos',socSeg='Cumpleaños',q='';
 
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2600)};
@@ -419,6 +427,57 @@ function ofrCard(){const sat=lastSat(),o=S.ofr.find(x=>x.fecha==sat),hist=[...S.
  <p class="mut" style="margin:8px 0 0">Solo para que todo el comité la tenga presente: no se suma al saldo en caja.</p></div>`}
 function ofrForm(o){form(o.id?'Editar ofrenda':'Ofrenda del sábado',[['fecha','Sábado','date',1],['valor','Valor (COP)','number',1],['nota','Nota (opcional)']],{fecha:lastSat(),...o},v=>{const{id,...d}=o;return put('ofrendas',o.id||('of-'+v.fecha),{...d,...v,valor:+v.valor||0})},o.id&&(()=>del('ofrendas',o.id)))}
 function wireOfr(m){m.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>ofrForm(b.dataset.of?S.ofr.find(x=>x.id==b.dataset.of)||{}:{}))}
+
+/* ---------- METAS / OBJETIVOS ---------- */
+const metaOpen=new Set();
+const metaAport=(mt)=>S.mov.filter(x=>x.tipo=='Ingreso'&&x.meta_id==mt.id);
+const metaRec=mt=>metaAport(mt).reduce((s,x)=>s+(+x.valor||0),0);
+const metaProm=mt=>S.mvot.filter(v=>v.meta_id==mt.id).reduce((s,v)=>s+(+v.monto||0),0);
+const pct=(a,b)=>b>0?Math.min(100,Math.round(a/b*100)):0;
+function metaBar(rec,meta,prom){const p=pct(rec,meta),pp=pct(Math.max(prom,rec),meta);
+ return`<div class="mbar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i class="pr" style="width:${pp}%"></i><i class="ok${p>=100?' full':''}" style="width:${p}%"></i><span>${p}%</span></div>`}
+function vMetas(){const l=[...S.metas].sort((a,b)=>(a.estado=='Cumplida')-(b.estado=='Cumplida')||String(a.fecha_limite||'9').localeCompare(String(b.fecha_limite||'9')));
+ return`<div class="hd"><span class="hi">${ic('star')}</span><h3>Metas del comité</h3><button class="btn sm" data-nmeta>${ic('plus')} Nueva meta</button></div>
+ <p class="mut" style="margin:0 0 8px">Los aportes que destines a una meta también entran a la caja; aquí ves cuánto va para cada objetivo.</p>
+ ${l.map(mt=>{const rec=metaRec(mt),prom=metaProm(mt),meta=+mt.meta||0,falta=Math.max(0,meta-rec),done=meta>0&&rec>=meta,vs=S.mvot.filter(v=>v.meta_id==mt.id),ap=metaAport(mt).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  return`<div class="meta ${done?'done':''}"><div class="row" style="align-items:flex-start"><div class="sp"><b class="mt">${esc(mt.nombre)}</b><span class="mut">${mt.fecha_limite?'Meta para el '+fd(mt.fecha_limite)+' '+mt.fecha_limite.slice(0,4):'Sin fecha límite'}${mt.descripcion?' · '+esc(mt.descripcion):''}</span></div>${done?'<span class="tag gr">¡Meta cumplida! 🎉</span>':''}<button class="ib" data-emeta="${esc(mt.id)}" aria-label="Editar meta">${ic('task')}</button></div>
+  ${galeria(imgsOf(mt))}
+  <div class="row" style="align-items:flex-end;margin:10px 0 6px"><div class="sp"><span class="mut">Recaudado</span><div class="big" style="font-size:26px;color:var(--ok)">${money(rec)}</div></div><div style="text-align:right"><span class="mut">Meta</span><div style="font:700 17px var(--h);color:var(--pri)">${money(meta)}</div></div></div>
+  ${metaBar(rec,meta,prom)}
+  <div class="lg" style="margin-top:6px;flex-wrap:wrap"><span><i style="background:var(--ok)"></i>Recaudado</span><span><i style="background:var(--gold)"></i>Prometido en votos: ${money(prom)}</span><span class="sp"></span><b style="color:${done?'var(--ok)':'var(--ink)'}">${done?'Meta alcanzada':'Faltan '+money(falta)}</b></div>
+  <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn in sm sp" data-amet="${esc(mt.id)}">+ Aporte o donación</button><button class="btn g sm sp" data-vmet="${esc(mt.id)}">+ Voto para esta meta</button></div>
+  <button class="btn g sm" data-pmet="${esc(mt.id)}" style="width:100%;margin-top:8px">${ic('meg')} Publicar como anuncio para los jóvenes</button>
+  <details data-dmeta="${esc(mt.id)}" ${metaOpen.has(mt.id)?'open':''} style="margin-top:8px"><summary class="mut" style="cursor:pointer;min-height:28px">Votos (${vs.length}) y aportes (${ap.length})</summary>
+  ${vs.length?`<h4>Votos</h4>${vs.map(v=>{const pg=ap.filter(x=>normN(x.tercero)==normN(v.nombre)).reduce((s,x)=>s+(+x.valor||0),0);return`<div class="li"><div class="tx"><b>${esc(v.nombre)}</b><span class="mut">Aportó ${money(pg)} de ${money(v.monto)}</span><div class="mbar sm"><i class="ok${pg>=v.monto?' full':''}" style="width:${pct(pg,+v.monto)}%"></i></div></div>${pg<v.monto?`<button class="btn sm in" data-vpay="${esc(v.id)}">Registrar aporte</button>`:'<span class="tag gr">Cumplido</span>'}<button class="ib" data-vedit="${esc(v.id)}" aria-label="Editar voto">${ic('task')}</button></div>`}).join('')}`:''}
+  ${ap.length?`<h4>Aportes</h4>${ap.slice(0,15).map(x=>`<div class="li" data-em="${esc(x.id)}"><div class="tx"><b>${esc(x.tercero||x.concepto)}</b><span class="mut">${fd(x.fecha)} · ${esc(x.cat||'')}</span></div><span class="amt in">+${money(x.valor)}</span></div>`).join('')}`:'<p class="mut">Aún no hay aportes para esta meta.</p>'}</details></div>`}).join('')||'<div class="empty">Aún no hay metas. Crea una, por ejemplo: “Compra de batería electrónica · $6.000.000”.</div>'}`}
+function metaForm(mt){const st={keep:imgsOf(mt),add:[],del:[]};const nid=mt.id||uid();
+ const p=form(mt.id?'Editar meta':'Nueva meta',[['nombre','Objetivo','text',1],['meta','Valor de la meta (COP)','number',1],['fecha_limite','Fecha límite (opcional)','date'],['descripcion','Descripción (opcional)','area'],['estado','Estado','sel',['Activa','Cumplida','Pausada']]],{estado:'Activa',...mt},
+  async o=>{const{id,...d}=mt;const imgs=await subirFotos(nid,st);return put('metas',nid,{...d,...o,meta:+o.meta||0,imagenes:imgs})},mt.id&&(async()=>{const rm=imgsOf(mt).filter(x=>x.path).map(x=>x.path);if(rm.length)await db.storage.from('anuncios').remove(rm);await del('metas',mt.id)}),
+  `<label>Fotos de la meta<div id="mfotos" class="ths"></div></label>`);metaFotos(p,mt,st)}
+function mvotForm(v,mt){form(v.id?'Editar voto':'Voto para: '+(mt?.nombre||''),[['nombre','Nombre de quien hace el voto','text',1],['monto','Valor prometido (COP)','number',1],['nota','Nota (opcional)']],v,o=>{const{id,...d}=v;return put('meta_votos',v.id||uid(),{...d,...o,meta_id:v.meta_id||mt.id,monto:+o.monto||0})},v.id&&(()=>del('meta_votos',v.id)))}
+function wMetas(m){wireZoom(m);m.querySelectorAll('[data-pmet]').forEach(b=>b.onclick=()=>publicarMeta(S.metas.find(x=>x.id==b.dataset.pmet)));m.querySelectorAll('[data-dmeta]').forEach(d=>d.addEventListener('toggle',()=>d.open?metaOpen.add(d.dataset.dmeta):metaOpen.delete(d.dataset.dmeta)));m.querySelector('[data-nmeta]')?.addEventListener('click',()=>metaForm({}));
+ m.querySelectorAll('[data-emeta]').forEach(b=>b.onclick=()=>metaForm(S.metas.find(x=>x.id==b.dataset.emeta)));
+ m.querySelectorAll('[data-amet]').forEach(b=>b.onclick=()=>{const mt=S.metas.find(x=>x.id==b.dataset.amet);movForm({tipo:'Ingreso',meta_id:mt.id,cat:'Donación',concepto:'Aporte para '+mt.nombre})});
+ m.querySelectorAll('[data-vmet]').forEach(b=>b.onclick=()=>{const mt=S.metas.find(x=>x.id==b.dataset.vmet);mvotForm({meta_id:mt.id},mt)});
+ m.querySelectorAll('[data-vedit]').forEach(b=>b.onclick=()=>{const v=S.mvot.find(x=>x.id==b.dataset.vedit);mvotForm(v,S.metas.find(x=>x.id==v.meta_id))});
+ m.querySelectorAll('[data-vpay]').forEach(b=>b.onclick=()=>{const v=S.mvot.find(x=>x.id==b.dataset.vpay),mt=S.metas.find(x=>x.id==v.meta_id),pg=metaAport(mt).filter(x=>normN(x.tercero)==normN(v.nombre)).reduce((s,x)=>s+(+x.valor||0),0);
+  movForm({tipo:'Ingreso',meta_id:mt.id,cat:'Donación',tercero:v.nombre,concepto:'Voto para '+mt.nombre,valor:Math.max(0,(+v.monto||0)-pg)})})}
+
+/* fotos de las metas y publicación como anuncio */
+const absUrl=u=>{try{return new URL(u,location.href).href}catch(e){return u}};
+const imgsOf=mt=>{let a=mt.imagenes;if(typeof a=='string'){try{a=JSON.parse(a)}catch(e){a=[]}}return Array.isArray(a)?a.filter(x=>x&&x.url):[]};
+function galeria(imgs){return imgs.length?`<div class="gal">${imgs.map(x=>`<img src="${esc(x.url)}" alt="Foto de la meta" loading="lazy" data-zoom>`).join('')}</div>`:''}
+function wireZoom(root){root.querySelectorAll('[data-zoom]').forEach(i=>i.onclick=()=>{const v=document.createElement('div');v.className='zoom';v.innerHTML=`<img src="${esc(i.src)}" alt="">`;v.onclick=()=>v.remove();document.body.appendChild(v)})}
+function publicarMeta(mt){const rec=metaRec(mt),meta=+mt.meta||0,img=imgsOf(mt)[0];
+ composer(['notificacion','ventana'],{tipo:'Anuncio',titulo:'Nuestra meta: '+mt.nombre,cuerpo:`¡Vamos por ella! Llevamos ${money(rec)} de ${money(meta)} (${pct(rec,meta)}%). Tu aporte o voto nos acerca. 🙌`,meta_id:mt.id,media:img?{media_url:/^https?:/.test(img.url)?img.url:absUrl(img.url),media_tipo:'imagen'}:null})}
+function metaFotos(p,mt,state){const box=p.querySelector('#mfotos');const draw=()=>{box.innerHTML=`${state.keep.map((x,i)=>`<span class="th"><img src="${esc(x.url)}" alt=""><button type="button" data-rk="${i}" aria-label="Quitar foto">✕</button></span>`).join('')}${state.add.map((f,i)=>`<span class="th"><img src="${URL.createObjectURL(f)}" alt=""><button type="button" data-ra="${i}" aria-label="Quitar foto">✕</button></span>`).join('')}<label class="th add" title="Agregar fotos">＋<input type="file" accept="image/*" multiple hidden></label>`;
+  box.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>{state.del.push(state.keep[+b.dataset.rk]);state.keep.splice(+b.dataset.rk,1);draw()});
+  box.querySelectorAll('[data-ra]').forEach(b=>b.onclick=()=>{state.add.splice(+b.dataset.ra,1);draw()});
+  box.querySelector('input').onchange=e=>{state.add.push(...[...e.target.files].filter(f=>f.type.startsWith('image/')));draw()}};draw()}
+async function subirFotos(id,state){const out=[...state.keep];for(const f of state.add){const blob=await shrink(f),path='metas/'+id+'-'+uid()+'.jpg';
+  const up=await db.storage.from('anuncios').upload(path,blob,{contentType:blob.type||'image/jpeg',upsert:true});if(up.error){toast('No se pudo subir una foto');continue}
+  out.push({url:db.storage.from('anuncios').getPublicUrl(path).data.publicUrl,path})}
+ const rm=state.del.filter(x=>x.path).map(x=>x.path);if(rm.length)await db.storage.from('anuncios').remove(rm);return out}
 
 /* ---------- CHAT DEL COMITÉ + CONECTADOS EN EL PANEL ---------- */
 const EMOJIS=['🙏','🙌','❤️','🔥','👍','😂','🎉','👏','😢','✅'];
@@ -502,12 +561,13 @@ function informe(a,b){
   <h3>Detalle de movimientos</h3>${T(['Fecha','Tipo','Concepto','Aportante / proveedor','Categoría','Valor'],mv.map(x=>[fd(x.fecha)+' '+x.fecha.slice(0,4),x.tipo,esc(x.concepto),esc(x.tercero||'—'),esc(x.cat||'—'),(x.tipo=='Ingreso'?'+':'−')+money(x.valor)]),'No hubo movimientos en el periodo.')}`)}
  ${sec(3,'Ofrendas de los sábados',`<p class="mut">Registro informativo: estas ofrendas no se suman al saldo en caja del comité.</p>${T(['Sábado','Valor','Nota'],of.map(x=>[fl(x.fecha),money(x.valor),esc(x.nota||'—')]),'No se registraron ofrendas en el periodo.')}${of.length?`<div class="ks" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px">${K('Total',money(ofT),'color:var(--gold-ink)')}${K('Sábados registrados',of.length)}${K('Promedio por sábado',money(Math.round(ofT/of.length)))}</div>`:''}`)}
  ${sec(4,'Votos mensuales',T(['Nombre','Compromiso mensual','Meses pagados','Total aportado'],vp.map(v=>[esc(v.nombre),+v.monto?money(v.monto):'Por definir',v.n,money(v.tot)]).concat(vp.length?[['<b>Total</b>','','<b>'+vp.reduce((s,v)=>s+v.n,0)+'</b>','<b>'+money(vp.reduce((s,v)=>s+v.tot,0))+'</b>']]:[]),'No hay votos registrados.'))}
- ${sec(5,'Vida espiritual',`<div class="two-c"><div><h3>Recibieron el Espíritu Santo (${es.length})</h3>${T(['Nombre','Fecha'],es.map(j=>[esc(j.nombre),fl(j.fespiritu)]),'Nadie registrado en el periodo.')}</div><div><h3>Se bautizaron (${bau.length})</h3>${T(['Nombre','Fecha'],bau.map(j=>[esc(j.nombre),fl(j.fbautismo)]),'Nadie registrado en el periodo.')}</div></div>
+ ${sec(5,'Metas y objetivos',S.metas.length?S.metas.map(mt=>{const ap=metaAport(mt),apP=ap.filter(x=>enR(x.fecha,a,b)),rec=ap.filter(x=>x.fecha<=b).reduce((s,x)=>s+(+x.valor||0),0),meta=+mt.meta||0;return`<h3>${esc(mt.nombre)} · ${pct(rec,meta)}%</h3>${metaBar(rec,meta,metaProm(mt))}<div class="ks" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px">${K('Meta',money(meta))}${K('Recaudado al '+fd(b),money(rec),'color:var(--ok)')}${K('Aportado en el periodo',money(apP.reduce((s,x)=>s+(+x.valor||0),0)))}${K('Falta',money(Math.max(0,meta-rec)))}</div>`}).join(''):'<p class="mut">No hay metas registradas.</p>')}
+ ${sec(6,'Vida espiritual',`<div class="two-c"><div><h3>Recibieron el Espíritu Santo (${es.length})</h3>${T(['Nombre','Fecha'],es.map(j=>[esc(j.nombre),fl(j.fespiritu)]),'Nadie registrado en el periodo.')}</div><div><h3>Se bautizaron (${bau.length})</h3>${T(['Nombre','Fecha'],bau.map(j=>[esc(j.nombre),fl(j.fbautismo)]),'Nadie registrado en el periodo.')}</div></div>
   <div class="ks" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px">${K('Jóvenes registrados',S.jov.length)}${K('Aún sin bautizar',S.jov.filter(j=>j.bautismo!='Sí').length,'color:var(--bad)')}${K('Aún sin el Espíritu Santo',S.jov.filter(j=>j.espiritu!='Sí').length,'color:var(--gold-ink)')}</div>
   <h3>Nuevos jóvenes registrados (${nuevos.length})</h3>${T(['Nombre','Teléfono'],nuevos.map(j=>[esc(j.nombre),esc(j.telefono||'—')]),'Sin nuevos registros en el periodo.')}`)}
- ${sec(6,'Tareas del comité',`<h3>Cumplidas (${hech.length})</h3>${T(['Tarea','Área','Responsable','Fecha'],hech.map(x=>[esc(x.titulo),esc(x.area||'—'),esc(x.resp||'—'),x.hecha_el?fd(x.hecha_el):(x.fecha?fd(x.fecha):'—')]),'No hay tareas cumplidas en el periodo.')}
+ ${sec(7,'Tareas del comité',`<h3>Cumplidas (${hech.length})</h3>${T(['Tarea','Área','Responsable','Fecha'],hech.map(x=>[esc(x.titulo),esc(x.area||'—'),esc(x.resp||'—'),x.hecha_el?fd(x.hecha_el):(x.fecha?fd(x.fecha):'—')]),'No hay tareas cumplidas en el periodo.')}
   <h3>Pendientes (${pend.length})</h3>${T(['Tarea','Área','Responsable','Fecha límite'],pend.map(x=>[esc(x.titulo),esc(x.area||'—'),esc(x.resp||'—'),x.fecha?(x.fecha<t?'<span style="color:var(--bad)">Vencida · '+fd(x.fecha)+'</span>':fd(x.fecha)):'—']),'No hay tareas pendientes.')}`)}
- ${sec(7,'Cultos, actividades y anuncios',`<h3>Cultos (${cul.length})</h3>${T(['Fecha','Tema','Predicador(a)','Dinámica'],cul.map(x=>[fd(x.fecha)+' '+x.fecha.slice(0,4),esc(x.tema),esc(x.predicador||'—'),esc(x.dinamica||'—')]),'Sin cultos en el periodo.')}
+ ${sec(8,'Cultos, actividades y anuncios',`<h3>Cultos (${cul.length})</h3>${T(['Fecha','Tema','Predicador(a)','Dinámica'],cul.map(x=>[fd(x.fecha)+' '+x.fecha.slice(0,4),esc(x.tema),esc(x.predicador||'—'),esc(x.dinamica||'—')]),'Sin cultos en el periodo.')}
   <h3>Agenda (${age.length})</h3>${T(['Fecha','Actividad','Tipo'],age.map(x=>[fd(x.fecha),esc(x.texto),esc(x.tipo||'Nota')]),'Sin actividades anotadas en el periodo.')}
   <h3>Plan de actividades</h3>${T(['Área','Actividad','Frecuencia','Estado'],[...S.acts].sort((x,y)=>(x.area+x.grupo).localeCompare(y.area+y.grupo)).map(x=>[esc(x.area)+' · '+esc(x.grupo||''),esc(x.titulo),esc(x.frec||x.rec||'—'),esc(x.estado||'Idea')]),'Sin actividades.')}
   <h3>Anuncios publicados (${an.length})</h3>${T(['Fecha','Tipo','Título'],an.map(x=>[fd(x.fecha),esc(x.tipo),esc(x.titulo)]),'Sin anuncios en el periodo.')}`)}
@@ -519,6 +579,8 @@ function informe(a,b){
  r.querySelector('[data-rp]').onclick=()=>{try{window.print()}catch(e){toast('Usa el menú del navegador › Imprimir')}};
  r.querySelector('[data-rt]').onclick=()=>navigator.clipboard.writeText(resumen).then(()=>toast('Resumen copiado: pégalo en WhatsApp'),()=>toast('No se pudo copiar'))}
 
+function metasCard(){const l=S.metas.filter(x=>x.estado!='Pausada');if(!l.length)return'';
+ return`<div class="card"><div class="hd"><span class="hi">${ic('star')}</span><h3>Nuestras metas</h3><button class="btn g sm" data-gometa>Ver</button></div>${l.map(mt=>{const rec=metaRec(mt),meta=+mt.meta||0;return`<button class="mrow" data-gometa><div class="row"><b class="sp">${esc(mt.nombre)}</b><span class="mut">${money(rec)} de ${money(meta)}</span></div>${metaBar(rec,meta,metaProm(mt))}</button>`}).join('')}</div>`}
 /* ---------- INICIO ---------- */
 function vInicio(){const m=today().slice(0,7),mv=inM(m);const up=upcoming(14).slice(0,4);const al=alerts();const gc={};al.forEach(a=>gc[a.g]=(gc[a.g]||0)+1);
  const pend=S.tar.filter(t=>!t.hecha).sort((a,b)=>(a.fecha||'9').localeCompare(b.fecha||'9')),hech=S.tar.filter(t=>t.hecha);
@@ -527,6 +589,8 @@ function vInicio(){const m=today().slice(0,7),mv=inM(m);const up=upcoming(14).sl
  <div class="card hero"><div class="row"><div class="sp"><div class="mut">Saldo en caja</div><div class="big" style="margin-top:4px">${money(saldo())}</div></div>
  <div style="display:grid;gap:6px"><button class="btn w sm pos" data-mv="Ingreso">+ Ingreso</button><button class="btn w sm neg" data-mv="Egreso">− Egreso</button></div></div>
  <div class="kp"><div><span>Entró en ${MES[+m.slice(5)-1]}</span><b>${money(sum(mv,'Ingreso'))}</b></div><div><span>Salió</span><b>${money(sum(mv,'Egreso'))}</b></div><div><span>Tareas pendientes</span><b>${pend.length}</b></div></div></div>
+ ${yaInstalada()?'':`<button class="card alrt" id="instcard" data-inst2><span class="bx" style="background:var(--pri);color:#fff;border-color:var(--pri)">${ic('phone')}</span><span class="sp"><b>Instala la app en tu celular</b><span class="mut">Ábrela desde tu pantalla de inicio y recibe los avisos. Toca para ver cómo.</span></span>${ic('r')}</button>`}
+ ${metasCard()}
  ${ofrCard()}
  <button class="card alrt" data-inf><span class="bx" style="background:var(--pri2);color:var(--pri);border-color:var(--line)">${ic('doc')}</span><span class="sp"><b>Informe para la junta</b><span class="mut">Finanzas, ofrendas, vida espiritual, tareas y actividades del periodo que elijas</span></span>${ic('r')}</button>
  <div class="card"><div class="hd"><span class="hi">${ic('cal')}</span><h3>Próximos 14 días</h3><button class="btn g sm" data-go="cal">${ic('cal')} Agenda</button></div>
@@ -534,7 +598,7 @@ function vInicio(){const m=today().slice(0,7),mv=inM(m);const up=upcoming(14).sl
  <div class="card"><div class="hd"><span class="hi">${ic('task')}</span><h3>Tareas</h3><div class="seg" style="flex:none"><button data-tf="p" aria-pressed="${tF=='p'}">Pendientes ${pend.length}</button><button data-tf="h" aria-pressed="${tF=='h'}">Hechas ${hech.length}</button></div><button class="ib" data-nt aria-label="Nueva tarea">${ic('plus')}</button></div>
  ${list.length?list.map(t=>{const late=!t.hecha&&t.fecha&&t.fecha<today();return`<div class="li ${t.hecha?'done':''}"><button class="ck ${t.hecha?'on':''}" data-ck="${esc(t.id)}" aria-label="Marcar">${t.hecha?ic('chk'):''}</button><div class="tx" data-et="${esc(t.id)}"><b>${esc(t.titulo)}</b><span class="mut">${t.fecha?(late?'<span class="tag r">Vencida</span> ':'')+fd(t.fecha):'Sin fecha'}${t.resp?' · '+esc(t.resp):''}</span></div></div>`}).join(''):`<div class="empty">${tF=='p'?'¡Todo al día!':'Aún no hay tareas hechas.'}</div>`}
  ${(tF=='p'?pend:hech).length>8?`<div class="mut" style="padding-top:6px">+${(tF=='p'?pend:hech).length-8} más</div>`:''}</div>`}
-function wInicio(m){m.querySelector('[data-inf]')?.addEventListener('click',informeSheet);wireOfr(m);m.querySelector('[data-al]')?.addEventListener('click',alertSheet);
+function wInicio(m){m.querySelectorAll('[data-gometa]').forEach(b=>b.onclick=()=>{tab='fin';finSeg='metas';nav();render(true)});m.querySelector('[data-inst2]')?.addEventListener('click',instalarSheet);m.querySelector('[data-inf]')?.addEventListener('click',informeSheet);wireOfr(m);m.querySelector('[data-al]')?.addEventListener('click',alertSheet);
  m.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>movForm({tipo:b.dataset.mv}));
  m.querySelector('[data-go]').onclick=()=>{tab='cal';nav();render(true)};
  m.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{tF=b.dataset.tf;render(true)});
@@ -547,8 +611,8 @@ function tareaForm(t){form(t.id?'Editar tarea':'Nueva tarea',[['titulo','Tarea',
 /* ---------- FINANZAS ---------- */
 const CAT={Ingreso:['Ofrenda','Donación','Actividad / evento','Voto mensual','Venta','Otro'],Egreso:['Alimentos','Materiales','Decoración','Transporte','Publicidad','Ayuda social','Evento','Otro']};
 function movForm(m){const t=m.tipo;form(m.id?'Editar '+t.toLowerCase():(t=='Ingreso'?'Nuevo ingreso':'Nuevo egreso'),
- [['valor','Valor (COP)','number',1],['fecha','Fecha','date',1],['concepto',t=='Ingreso'?'Concepto':'Descripción','text',1],['tercero',t=='Ingreso'?'Aportante o evento':'Tercero / proveedor'],['cat','Categoría','sel',CAT[t]]],
- {fecha:today(),...m},o=>{const{id,...d}=m;return put('mov',m.id||uid(),{...d,...o,tipo:t,valor:+o.valor||0})},m.id&&(()=>del('mov',m.id)))}
+ [['valor','Valor (COP)','number',1],['fecha','Fecha','date',1],['concepto',t=='Ingreso'?'Concepto':'Descripción','text',1],['tercero',t=='Ingreso'?'Aportante o evento':'Tercero / proveedor'],['cat','Categoría','sel',CAT[t]]].concat(t=='Ingreso'&&S.metas.length?[['meta_n','Destinar a una meta','sel',['Ninguna',...S.metas.filter(x=>x.estado!='Pausada'||x.id==m.meta_id).map(x=>x.nombre)]]]:[]),
+ {fecha:today(),...m,meta_n:S.metas.find(x=>x.id==m.meta_id)?.nombre||'Ninguna'},o=>{const{id,...d}=m;const mid=S.metas.find(x=>x.nombre==o.meta_n)?.id||null;delete o.meta_n;return put('mov',m.id||uid(),{...d,...o,tipo:t,valor:+o.valor||0,meta_id:mid})},m.id&&(()=>del('mov',m.id)))}
 function vFin(){const mv=inM(finM).sort((a,b)=>b.fecha.localeCompare(a.fecha)),i=sum(mv,'Ingreso'),e=sum(mv,'Egreso');
  const ms=[...Array(6)].map((_,k)=>addM(finM,k-5)).map(m=>({m,i:sum(inM(m),'Ingreso'),e:sum(inM(m),'Egreso')}));const mx=Math.max(1,...ms.map(x=>Math.max(x.i,x.e)));
  const cats={};mv.forEach(x=>{const k=x.tipo+'|'+(x.cat||'Otro');cats[k]=(cats[k]||0)+(+x.valor||0)});
@@ -559,8 +623,8 @@ function vFin(){const mv=inM(finM).sort((a,b)=>b.fecha.localeCompare(a.fecha)),i
  ${Object.keys(cats).length?`<div class="chips" style="margin-top:8px">${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const[t,c]=k.split('|');return`<span class="tag ${t=='Ingreso'?'gr':'r'}">${esc(c)} ${money(v)}</span>`}).join('')}</div>`:''}</div>
  <button class="btn g" data-inf style="min-height:44px">${ic('doc')} Informe para la junta (PDF)</button>
  <div class="row"><button class="btn in sp" data-mv="Ingreso">+ Ingreso</button><button class="btn out sp" data-mv="Egreso">− Egreso</button></div>
- <div class="seg"><button data-fs="mov" aria-pressed="${finSeg=='mov'}">Movimientos (${mv.length})</button><button data-fs="votos" aria-pressed="${finSeg=='votos'}">Votos mensuales</button><button data-fs="cfg" aria-pressed="${finSeg=='cfg'}">Ajustes</button></div>
- <div class="card">${finSeg=='mov'?(mv.length?mv.map(x=>`<div class="li" data-em="${esc(x.id)}"><div class="tx"><b>${esc(x.concepto)}</b><span class="mut">${fd(x.fecha)}${x.tercero?' · '+esc(x.tercero):''} · ${esc(x.cat||'')}</span></div><span class="amt ${x.tipo=='Ingreso'?'in':'out'}">${x.tipo=='Ingreso'?'+':'−'}${money(x.valor)}</span></div>`).join(''):'<div class="empty">Sin movimientos este mes.</div>'):finSeg=='votos'?vVotos():vCfg()}</div>`}
+ <div class="seg"><button data-fs="mov" aria-pressed="${finSeg=='mov'}">Movimientos (${mv.length})</button><button data-fs="metas" aria-pressed="${finSeg=='metas'}">Metas</button><button data-fs="votos" aria-pressed="${finSeg=='votos'}">Votos mensuales</button><button data-fs="cfg" aria-pressed="${finSeg=='cfg'}">Ajustes</button></div>
+ <div class="card">${finSeg=='mov'?(mv.length?mv.map(x=>`<div class="li" data-em="${esc(x.id)}"><div class="tx"><b>${esc(x.concepto)}</b><span class="mut">${fd(x.fecha)}${x.tercero?' · '+esc(x.tercero):''} · ${esc(x.cat||'')}</span></div><span class="amt ${x.tipo=='Ingreso'?'in':'out'}">${x.tipo=='Ingreso'?'+':'−'}${money(x.valor)}</span></div>`).join(''):'<div class="empty">Sin movimientos este mes.</div>'):finSeg=='metas'?vMetas():finSeg=='votos'?vVotos():vCfg()}</div>`}
 function vVotos(){const vs=[...S.votos].sort((a,b)=>(+b.monto||0)-(+a.monto||0));const tot=vs.reduce((s,v)=>s+(+v.monto||0),0);const pag=vs.filter(v=>S.mov.some(m=>m.id=='voto-'+v.id+'-'+finM));
  return`<div class="hd"><h3>Votos de ${MES[+finM.slice(5)-1]}</h3><span class="mut">${money(pag.reduce((s,v)=>s+(+v.monto||0),0))} de ${money(tot)}</span><button class="ib" data-nv aria-label="Nuevo voto">${ic('plus')}</button></div>
  <p class="mut" style="margin:0 0 4px">Marca quién ya dio su voto: se registra solo como ingreso.</p>
@@ -571,7 +635,7 @@ function vCfg(){return`<div class="hd"><h3>Color de la app</h3><span class="mut"
  ${S.com.map(c=>`<div class="li"><span class="av">${esc(ini(c.email))}</span><div class="tx"><b>${esc(c.email)}</b></div>${c.email!=ME?`<button class="btn g sm" data-rc="${esc(c.email)}">Quitar</button>`:'<span class="tag">Tú</span>'}</div>`).join('')}
  <form class="row" id="comf" style="margin-top:8px"><input class="srch" name="email" type="email" required placeholder="correo@ejemplo.com"><button class="btn">Agregar</button></form>
  <button class="btn g" id="out" style="width:100%;margin-top:14px">Cerrar sesión</button>`}
-function wFin(m){m.querySelector('[data-inf]')?.addEventListener('click',informeSheet);
+function wFin(m){wMetas(m);m.querySelector('[data-inf]')?.addEventListener('click',informeSheet);
  m.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{finM=addM(finM,+b.dataset.m);render(true)});
  m.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>movForm({tipo:b.dataset.mv,fecha:finM==today().slice(0,7)?today():finM+'-01'}));
  m.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{finSeg=b.dataset.fs;render(true);$('#main [data-fs]').closest('.seg').scrollIntoView({block:'start',behavior:'smooth'})});
@@ -623,7 +687,7 @@ function jovForm(j){const tel=phone(j.telefono);
 
 
 /* anuncios con notificación */
-const okUrl=u=>/^(https:|blob:|data:image\/)/.test(String(u||''));
+const okUrl=u=>/^(https:|blob:|data:image\/|img\/|[\w-]+\.(jpg|jpeg|png|webp)$)/.test(String(u||''));
 const mediaHtml=a=>!okUrl(a.media_url)?'':a.media_tipo=='video'?`<video class="media" src="${esc(a.media_url)}" controls playsinline preload="metadata"></video>`:`<img class="media" src="${esc(a.media_url)}" alt="" loading="lazy">`;
 async function shrink(f){if(!/^image\/(jpeg|png|webp)/.test(f.type))return f;try{const im=new Image();im.src=URL.createObjectURL(f);await im.decode();const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));if(k==1&&f.size<900000)return f;const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.85))}catch(e){return f}}
 
@@ -648,11 +712,11 @@ function vAnun(){const l=[...S.anun].sort((a,b)=>String(b.creado||b.fecha).local
  <div class="grid2" style="grid-template-columns:repeat(2,minmax(0,1fr))">${CANALES.map(([k,n])=>`<button class="card" data-new="${k}" style="text-align:left"><b style="font:600 15px var(--h);display:block">${n}</b><span class="mut">${{notificacion:'Llega al celular y queda en su muro',ventana:'Aparece al abrir la app',whatsapp:'Uno por uno, ya escrito',sms:'Mensaje de texto, uno por uno'}[k]}</span></button>`).join('')}</div>
  <button class="btn" data-new="" style="min-height:48px">Nuevo anuncio</button>
  <div class="card"><div class="hd"><h3>Publicados</h3><span class="mut">${l.length}</span></div>
- ${l.map(a=>`<div class="li">${okUrl(a.media_url)?(a.media_tipo=='video'?'<span class="av">▶</span>':`<img src="${esc(a.media_url)}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none">`):''}<div class="tx"><span class="tag">${esc(a.tipo)}</span>${a.ventana?' <span class="tag r">Ventana</span>':''} <b style="display:inline">${esc(a.titulo)}</b><span class="mut" style="display:block">${fd(a.fecha)}${a.cuerpo?' · '+esc(String(a.cuerpo).slice(0,60)):''}</span></div><button class="btn g sm" data-da="${esc(a.id)}">Borrar</button></div>`).join('')||'<div class="empty">Aún no hay anuncios.</div>'}</div>`}
+ ${l.map(a=>`<div class="li">${okUrl(a.media_url)?(a.media_tipo=='video'?'<span class="av">▶</span>':`<img src="${esc(a.media_url)}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none">`):''}<div class="tx"><span class="tag">${esc(a.tipo)}</span>${a.ventana?' <span class="tag r">Ventana</span>':''}${a.meta_id?' <span class="tag gr">Meta</span>':''} <b style="display:inline">${esc(a.titulo)}</b><span class="mut" style="display:block">${fd(a.fecha)}${a.cuerpo?' · '+esc(String(a.cuerpo).slice(0,60)):''}</span></div><button class="btn g sm" data-da="${esc(a.id)}">Borrar</button></div>`).join('')||'<div class="empty">Aún no hay anuncios.</div>'}</div>`}
 function wAnun(m){wirePres(m);m.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>composer(b.dataset.new?[b.dataset.new]:['notificacion']));
  m.querySelectorAll('[data-da]').forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='¿Seguro?';return}const a=S.anun.find(x=>x.id==b.dataset.da);if(a&&a.media_path)await db.storage.from('anuncios').remove([a.media_path]);await del('anuncios',b.dataset.da)})}
 const msgSheet=()=>composer(['whatsapp']);
-function composer(pre){const ch=new Set(pre),mes=new Date().getMonth();const sel=new Set(S.jov.filter(j=>phone(j.telefono)).map(j=>j.id));let fq='';
+function composer(pre,pf={}){const ch=new Set(pre),mes=new Date().getMonth();const sel=new Set(S.jov.filter(j=>phone(j.telefono)).map(j=>j.id));let fq='';
  const p=sheet('Nuevo anuncio',`<form class="f"><label>Enviar por<div class="chips">${CANALES.map(([k,n])=>`<button type="button" data-ch="${k}" aria-pressed="${ch.has(k)}">${n}</button>`).join('')}</div></label>
  <div id="para" class="f" style="gap:8px"><div class="row"><b style="font-size:13px">Para (WhatsApp y SMS)</b><span class="sp"></span><span class="tag" id="nsel"></span></div>
  <div class="chips"><button type="button" data-md="todos">Todos</button><button type="button" data-md="cumple">Cumplen este mes</button><button type="button" data-md="ninguno">Ninguno</button></div>
@@ -664,6 +728,7 @@ function composer(pre){const ch=new Set(pre),mes=new Date().getMonth();const sel
  <label id="mlab">Imagen o video (opcional)<input type="file" name="media" accept="image/*,video/*"></label><div id="mpv"></div>
  <p class="mut" id="info" style="margin:0"></p><button class="btn" style="min-height:48px">Enviar</button></form><div id="out"></div>`);
  const fm=p.querySelector('form'),fi=fm.querySelector('[name=media]');
+ if(pf.titulo)fm.titulo.value=pf.titulo;if(pf.cuerpo)fm.cuerpo.value=pf.cuerpo;if(pf.tipo)fm.tipo.value=pf.tipo;if(pf.media)fm.querySelector('#mpv').innerHTML=`<img class="media" src="${esc(pf.media.media_url)}" alt=""><p class="mut" style="margin:4px 0 0">Foto de la meta (puedes cambiarla eligiendo otra)</p>`;
  const sync=()=>{p.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-pressed',ch.has(b.dataset.ch)));const ws=ch.has('whatsapp')||ch.has('sms'),pv=ch.has('notificacion')||ch.has('ventana');
   p.querySelector('#para').classList.toggle('hide',!ws);p.querySelector('#mlab').classList.toggle('hide',!pv);
   p.querySelector('#info').textContent=[ch.has('notificacion')&&`Notificación a ${S.subs.length} celulares`,ch.has('ventana')&&'ventana al abrir la app',ws&&'luego tocas WhatsApp o SMS en cada joven'].filter(Boolean).join(' · ')||'Elige al menos un canal.'};sync();
@@ -685,7 +750,8 @@ function composer(pre){const ch=new Set(pre),mes=new Date().getMonth();const sel
     if(up.error){toast('No se pudo subir el archivo: '+up.error.message);b.disabled=false;b.textContent='Enviar';return}
     md={media_url:db.storage.from('anuncios').getPublicUrl(path).data.publicUrl,media_tipo:f.type.startsWith('video/')?'video':'imagen',media_path:path}}
    b.textContent='Publicando…';const gen={...o,cuerpo:String(o.cuerpo||'').replaceAll('{nombre}','').replace(/\s+,/g,',').replace(/^\s*,\s*/,'').trim()};
-   if(!await put('anuncios',id,{...gen,...md,fecha:today(),enviado:false,ventana:ch.has('ventana'),canales:[...ch].join(',')})){b.disabled=false;b.textContent='Enviar';return}
+   if(!f&&pf.media)md={...pf.media};
+   if(!await put('anuncios',id,{...gen,...md,fecha:today(),enviado:false,ventana:ch.has('ventana'),canales:[...ch].join(','),...(pf.meta_id?{meta_id:pf.meta_id}:{})})){b.disabled=false;b.textContent='Enviar';return}
    msgs.push('publicado en el muro');if(ch.has('ventana'))msgs.push('ventana activa');
    if(ch.has('notificacion')){let r;try{r=await db.functions.invoke('anuncios',{body:{id}})}catch(x){r={error:x}}msgs.push(r.error?'la notificación no salió':'notificación a '+(r.data?.enviados??0)+' celulares')}}
   b.disabled=false;b.textContent='Enviar';if(msgs.length)toast('Listo: '+msgs.join(' · '));
@@ -798,16 +864,18 @@ async function activarPush(box,rol='joven'){const msg=t=>{box.innerHTML=`<p clas
   if(error&&error.code!='23505')throw error;LS.set('ipuc-push',1);msg('<b style="color:var(--in)">Notificaciones activadas.</b> Te llegarán los anuncios del comité.');ping()}
  catch(e){msg('No se pudieron activar las notificaciones. Intenta de nuevo más tarde.')}}
 
-let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;const b=document.querySelector('#instbox');if(b){b.innerHTML=instalarHtml();wireBip(b)}});
-addEventListener('appinstalled',()=>{LS.set('ipuc-instalada',1);toast('¡App instalada! Ábrela desde tu pantalla de inicio')});
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;['#instbox','#instbox2'].forEach(q=>{const b=document.querySelector(q);if(b){b.innerHTML=instalarHtml();wireBip(b)}})});
+addEventListener('appinstalled',()=>{LS.set('ipuc-instalada',1);document.querySelector('#instcard')?.remove();toast('¡App instalada! Ábrela desde tu pantalla de inicio')});
 /* ventana para instalar la app al entrar (se puede cerrar con la X o "Ahora no") */
-function pedirInstalar(){if(standalone||LS.get('ipuc-instalada',0))return;const no=LS.get('ipuc-inst-no',0);if(Date.now()-no<3*864e5)return;
- setTimeout(()=>{if(!$('#sh').classList.contains('hide'))return;
-  const cerrar=()=>{LS.set('ipuc-inst-no',Date.now());close()};
-  const p=sheet('Instala la app',`<div class="row" style="gap:14px;align-items:center;margin-bottom:12px"><img src="icon-192.png" alt="" style="width:56px;height:56px;border-radius:14px;box-shadow:var(--sh-2)" onerror="this.remove()"><div><b style="font:700 17px var(--h);color:var(--pri);display:block">Jóvenes IPUC Carolina</b><span class="mut">Ábrela más rápido desde tu pantalla de inicio y recibe los avisos al instante.</span></div></div>
-  <div class="card" id="instbox" style="background:var(--pri2);box-shadow:none">${instalarHtml()}</div>
-  <button class="btn g" data-no style="width:100%;margin-top:14px;min-height:46px">Ahora no</button>`);
-  wireBip(p);p.querySelector('[data-no]').onclick=cerrar;p.querySelector('[data-x]').onclick=cerrar},1500)}
+const SS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k){try{sessionStorage.setItem(k,'1')}catch(e){}}};
+const yaInstalada=()=>standalone||LS.get('ipuc-instalada',0);
+function instalarSheet(){const ahoraNo=()=>{SS.set('ipuc-inst-ses');close()},yaLa=()=>{LS.set('ipuc-instalada',1);close();toast('Listo, no te lo volveremos a mostrar');if(typeof render=='function'&&!$('#app').classList.contains('hide'))render();const c=$('#instcard');if(c)c.remove()};
+ const p=sheet('Instala la app',`<div class="row" style="gap:14px;align-items:center;margin-bottom:12px"><img src="icon-192.png" alt="" style="width:56px;height:56px;border-radius:14px;box-shadow:var(--sh-2)" onerror="this.remove()"><div><b style="font:700 17px var(--h);color:var(--pri);display:block">Jóvenes IPUC Carolina</b><span class="mut">Ábrela más rápido desde tu pantalla de inicio y recibe los avisos al instante.</span></div></div>
+ <div class="card" id="instbox" style="background:var(--pri2);box-shadow:none">${instalarHtml()}</div>
+ <div class="two" style="margin-top:14px"><button class="btn g" data-no style="min-height:46px">Ahora no</button><button class="btn" data-ya style="min-height:46px">Ya tengo la app</button></div>`);
+ wireBip(p);p.querySelector('[data-no]').onclick=ahoraNo;p.querySelector('[data-x]').onclick=ahoraNo;p.querySelector('[data-ya]').onclick=yaLa}
+/* aparece cada vez que entran desde el navegador, hasta que digan "Ya tengo la app" */
+function pedirInstalar(){if(yaInstalada()||SS.get('ipuc-inst-ses'))return;setTimeout(()=>{if(!$('#sh').classList.contains('hide'))return;instalarSheet()},1500)}
 const devId=()=>{let d=LS.get('ipuc-dev',null);if(!d){d=uid()+uid();LS.set('ipuc-dev',d)}return d};
 function ping(){if(!db)return;const me=LS.get('ipuc-reg',{});db.rpc('ping',{p_dispositivo:devId(),p_joven:me.id||null,p_nombre:me.nombre||null,p_modo:standalone?'app':'web',p_push:!!(LS.get('ipuc-push',0)&&'Notification' in window&&Notification.permission=='granted')}).then(()=>{},()=>{})}
 function instalarHtml(){if(standalone)return'<p class="mut" style="margin:0"><b style="color:var(--in)">Ya tienes la app instalada.</b></p>';
@@ -827,18 +895,19 @@ async function mural(gracias){$('#app').classList.add('hide');$('#reg').classLis
  c.innerHTML=`${gracias?`<h2 style="font-size:24px">¡Gracias, ${esc(String(me.nombre||'').split(' ')[0])}!</h2><p class="mut" style="margin:4px 0 12px">Tu registro quedó guardado. ¡Dios no ha terminado contigo!</p>`:`<h2 style="font-size:22px">Hola${me.nombre?', '+esc(String(me.nombre).split(' ')[0]):''}</h2><p class="mut" style="margin:4px 0 12px">Aquí verás los anuncios y comunicados de los jóvenes.</p>`}
  <div id="cumple"></div>
  <div id="pbox" class="card" style="background:var(--pri2);box-shadow:none">${on?'<p class="mut" style="margin:0"><b style="color:var(--in)">Notificaciones activadas.</b></p>':`<div class="row" style="align-items:flex-start;gap:12px"><span class="ico" style="background:var(--pri);color:#fff;border-radius:12px">${ic('bell')}</span><div class="sp"><p style="margin:0 0 10px;font:700 15px var(--h);color:var(--pri)">Recibe los anuncios en tu celular</p><button class="btn" id="pon" style="width:100%">Activar notificaciones</button></div></div>`}</div>
- ${standalone?'':`<div class="card" style="margin-top:12px;background:var(--bg);box-shadow:none"><div class="hd"><span class="hi">${ic('phone')}</span><h3>Instala la app</h3></div>${instalarHtml()}</div>`}
+ ${yaInstalada()?'':`<div class="card" id="instcard" style="margin-top:12px;background:var(--bg);box-shadow:none"><div class="hd"><span class="hi">${ic('phone')}</span><h3>Instala la app</h3></div><div id="instbox2">${instalarHtml()}</div><button class="btn g sm" data-ya2 style="margin-top:12px">Ya tengo la app</button></div>`}
  <div class="hd" style="margin-top:18px"><span class="hi">${ic('meg')}</span><h3>Anuncios</h3></div><div id="anl"><p class="mut">Cargando…</p></div>
  <div class="card" style="margin-top:14px;background:var(--bg);box-shadow:none"><div class="hd"><h3>Elige el color de tu app</h3></div>${temaPicker()}</div>
  ${me.datos?`<details class="card" style="margin-top:14px;background:var(--bg)"><summary style="font-weight:600;cursor:pointer;min-height:28px">Mi registro</summary>${JF.filter(f=>me.datos[f[0]]).map(f=>`<div class="li"><div class="tx"><span class="mut">${esc(f[1])}</span><b>${esc(f[2]=='date'?fd(me.datos[f[0]])+' '+String(me.datos[f[0]]).slice(0,4):me.datos[f[0]])}</b></div></div>`).join('')}<p class="mut" style="margin:8px 0 0">Si algo cambia, avísale al comité.</p></details>`:''}`;
- wireTema(c);wireBip(c);ping();if(!mural.t){mural.t=setInterval(ping,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping()})}
+ wireTema(c);wireBip(c);c.querySelector('[data-ya2]')?.addEventListener('click',()=>{LS.set('ipuc-instalada',1);c.querySelector('#instcard')?.remove();toast('Listo, no te lo volveremos a mostrar')});ping();if(!mural.t){mural.t=setInterval(ping,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping()})}
  c.querySelector('#pon')?.addEventListener('click',()=>activarPush(c.querySelector('#pbox')));
  db.rpc('cumpleanos_proximos',{dias:14}).then(({data:cb})=>{const l=(cb||[]).map(x=>({...x,d:cumpleDate(x.dia)})).sort((a,b)=>a.d.localeCompare(b.d));if(!l.length)return;const t=today(),hoy=l.filter(x=>x.d==t),prox=l.filter(x=>x.d!=t).slice(0,6);
   c.querySelector('#cumple').innerHTML=`<div class="card" style="margin-bottom:12px;background:var(--gold-soft);border-color:#EAD9AE;box-shadow:none"><div class="hd"><span class="hi" style="background:#fff;color:var(--gold-ink)">${ic('cake')}</span><h3>Cumpleaños</h3></div>
   ${hoy.length?`<p style="margin:0 0 6px;font:700 17px var(--h);color:var(--pri)">¡Hoy cumple${hoy.length>1?'n':''} ${hoy.map(x=>esc(x.nombre)).join(' y ')}! 🎉</p><p class="mut" style="margin:0 0 8px">Escríbele${hoy.length>1?'s':''} y celébralo${hoy.length>1?'s':''} hoy.</p>`:''}
   ${prox.length?`<span class="mut">Próximos</span><div class="chips" style="margin-top:6px">${prox.map(x=>`<span class="tag" style="background:#fff">${esc(x.nombre)} · ${x.d==plusD(t,1)?'mañana':wd(x.d)+' '+fd(x.d)}</span>`).join('')}</div>`:''}</div>`}).catch(()=>{});
  const{data}=await db.from('anuncios').select('*').order('creado',{ascending:false}).limit(30);const all=data||[],l=all.filter(a=>a.tipo!='Instalar app');setTimeout(()=>{ventana(all);pedirInstalar()},400);
- c.querySelector('#anl').innerHTML=l.length?l.map(a=>`<div class="li" style="align-items:flex-start;padding:14px 0"><div class="tx"><span class="tag">${esc(a.tipo)}</span> <span class="mut">${fd(a.fecha)}</span><b style="font:700 17px/1.25 var(--h);color:var(--pri);margin:6px 0 2px">${esc(a.titulo)}</b>${a.cuerpo?`<span style="white-space:pre-line;font-size:15px">${esc(a.cuerpo)}</span>`:''}${mediaHtml(a)}</div></div>`).join(''):'<div class="empty">Aún no hay anuncios. Cuando el comité publique algo, aparecerá aquí.</div>'}
+ if(l.some(x=>x.meta_id))db.rpc('metas_publicas').then(({data:ms})=>{(ms||[]).forEach(mt=>c.querySelectorAll(`[data-mp="${CSS.escape(mt.id)}"]`).forEach(el=>{const meta=+mt.meta||0,rec=+mt.recaudado||0;el.innerHTML=`${galeria(imgsOf(mt))}<div class="row" style="align-items:flex-end;margin:10px 0 6px"><div class="sp"><span class="mut">Llevamos</span><div class="big" style="font-size:24px;color:var(--ok)">${money(rec)}</div></div><div style="text-align:right"><span class="mut">Meta</span><div style="font:700 16px var(--h);color:var(--pri)">${money(meta)}</div></div></div>${metaBar(rec,meta,0)}<p class="mut" style="margin:6px 0 0">${rec>=meta&&meta?'¡Meta alcanzada! Gracias a todos 🎉':'Faltan '+money(Math.max(0,meta-rec))+'. ¡Tu aporte cuenta! Habla con el comité.'}</p>`;wireZoom(el)}))}).catch(()=>{});
+ c.querySelector('#anl').innerHTML=l.length?l.map(a=>`<div class="li" style="align-items:flex-start;padding:14px 0"><div class="tx"><span class="tag">${esc(a.tipo)}</span> <span class="mut">${fd(a.fecha)}</span><b style="font:700 17px/1.25 var(--h);color:var(--pri);margin:6px 0 2px">${esc(a.titulo)}</b>${a.cuerpo?`<span style="white-space:pre-line;font-size:15px">${esc(a.cuerpo)}</span>`:''}${a.meta_id?`<div class="mpub" data-mp="${esc(a.meta_id)}"></div>`:mediaHtml(a)}</div></div>`).join(''):'<div class="empty">Aún no hay anuncios. Cuando el comité publique algo, aparecerá aquí.</div>'}
 function showRegistro(){$('#app').classList.add('hide');$('#reg').classList.remove('hide');$('#rt').textContent='Únete a los jóvenes';const c=$('#regc');
  const H={nombre:'¿Cómo te llamas?',cedula:'Tu número de cédula o tarjeta de identidad',nacimiento:'¿Cuándo naciste?',telefono:'Tu número de celular (WhatsApp)',direccion:'¿Dónde vives?',eps:'¿A qué EPS perteneces?',bautismo:'¿Estás bautizado(a)?',fbautismo:'¿Cuándo te bautizaste?',espiritu:'¿Has recibido el Espíritu Santo?',fespiritu:'¿Cuándo recibiste el Espíritu Santo?',servicio:'¿Estás activo(a) en algún servicio de la iglesia?',cual:'¿En qué servicio?'};
  const PH={nombre:'Nombre y apellidos',cedula:'Ej: 1043123456',telefono:'Ej: 300 123 4567',direccion:'Barrio y dirección',eps:'Ej: Sura, Nueva EPS…',cual:'Ej: alabanza, ujieres, multimedia…'};
