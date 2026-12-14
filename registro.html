@@ -130,6 +130,9 @@ nav svg{width:21px;height:21px}
 .ck.on{background:var(--pri);border-color:var(--pri);color:#fff}
 .ck svg{width:14px;height:14px}
 .done b{text-decoration:line-through;color:var(--mut)!important}
+.est{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mut);margin-top:2px;white-space:nowrap}.est i{width:8px;height:8px;border-radius:50%;background:#B9C3CF;flex:none}.est.on{color:var(--ok);font-weight:600}.est.on i{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.ond{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--card)}
+.jst{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:560px){.jst{grid-template-columns:repeat(2,minmax(0,1fr))}}.jst .card{padding:10px 12px}.jst .card[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri2)}
 .av{width:38px;height:38px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font:700 13px var(--h);flex:none;border:1px solid var(--line)}
 /* etiquetas y estados */
 .tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:var(--r-pill);background:var(--pri2);color:var(--pri);white-space:nowrap;display:inline-block}
@@ -305,7 +308,7 @@ const ic=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24"><path d="${I[k]}"/></
 
 const S={ofr:[],pres:[],anun:[],subs:[],com:[],jov:[],mov:[],tar:[],age:[],acts:[],votos:[],cultos:[],temas:[],cfg:{}};
 const COL={jovenes:'jov',mov:'mov',tareas:'tar',agenda:'age',acts:'acts',votos:'votos',cultos:'cultos',temas:'temas',config:'cfgA',comite:'com',anuncios:'anun',suscripciones:'subs',presencia:'pres',ofrendas:'ofr'};
-let db=null,user=null,tab='inicio',finM=today().slice(0,7),calM=finM,tF='p',finSeg='mov',espSeg='cultos',socSeg='Cumpleaños',q='';
+let jf='todos',db=null,user=null,tab='inicio',finM=today().slice(0,7),calM=finM,tF='p',finSeg='mov',espSeg='cultos',socSeg='Cumpleaños',q='';
 
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2600)};
 const K2C=Object.fromEntries(Object.entries(COL).map(([c,k])=>[k,c]));
@@ -444,16 +447,26 @@ function votoForm(v){form(v.id?'Editar voto':'Nuevo voto mensual',[['nombre','No
 
 /* ---------- JÓVENES ---------- */
 const JF=[['nombre','Nombre completo','text',1],['cedula','Cédula o tarjeta de identidad'],['nacimiento','Fecha de nacimiento','date'],['telefono','Teléfono (WhatsApp)','tel'],['direccion','Dirección'],['eps','EPS'],['bautismo','¿Bautizado(a)?','yn'],['fbautismo','Fecha de bautismo','date'],['espiritu','¿Bautizado(a) con el Espíritu Santo?','yn'],['fespiritu','Fecha en que recibió el Espíritu Santo','date'],['servicio','¿Activo(a) en algún servicio?','yn'],['cual','¿En cuál servicio?']];
-function vJov(){const m=new Date().getMonth();const cm=S.jov.filter(j=>j.nacimiento&&pd(j.nacimiento).getMonth()==m).length;
- return`<div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="card"><span class="mut">Registrados</span><b class="big" style="font-size:26px;display:block">${S.jov.length}</b></div><div class="card"><span class="mut">Bautizados</span><b class="big" style="font-size:26px;display:block">${S.jov.filter(j=>j.bautismo=='Sí').length}</b></div><div class="card"><span class="mut">Cumplen este mes</span><b class="big" style="font-size:26px;display:block;color:var(--acc)">${cm}</b></div></div>
+function vJov(){const m=new Date().getMonth();const J=S.jov;
+ const st=[['todos','Registrados',J.length,'var(--pri)'],['nobau','Sin bautizar',J.filter(j=>j.bautismo!='Sí').length,'var(--bad)'],['noes','Sin Espíritu Santo',J.filter(j=>j.espiritu!='Sí').length,'var(--gold-ink)'],['cumple','Cumplen este mes',J.filter(j=>j.nacimiento&&pd(j.nacimiento).getMonth()==m).length,'var(--ok)']];
+ return`<div class="grid2 jst">${st.map(([k,l,n,c])=>`<button class="card" data-jf="${k}" aria-pressed="${jf==k}" style="text-align:left"><span class="mut">${l}</span><b class="big" style="font-size:26px;display:block;color:${c}">${n}</b></button>`).join('')}</div>
+ ${jf!='todos'?`<div class="row"><span class="tag">Mostrando: ${st.find(x=>x[0]==jf)[1].toLowerCase()}</span><button class="btn g sm" data-jf="todos">Ver todos</button></div>`:''}
  <div class="row"><button class="btn sp" data-msg>${ic('msg')} WhatsApp / SMS</button><button class="ib" data-lnk aria-label="Link de registro" title="Link de registro">${ic('link')}</button><button class="ib" data-imp aria-label="Importar registro" title="Importar">${ic('imp')}</button><button class="ib" data-nj aria-label="Agregar joven">${ic('plus')}</button></div>
  <input class="srch" id="q" placeholder="Buscar por nombre o teléfono" value="${esc(q)}">
  <div class="card" id="jl"></div>`}
-function jovList(){const l=S.jov.filter(j=>!q||(j.nombre+' '+(j.telefono||'')).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>String(a.nombre).localeCompare(b.nombre));
- $('#jl').innerHTML=l.length?l.map(j=>{const miss=JF.slice(0,6).filter(f=>!j[f[0]]).length;return`<div class="li" data-ej="${esc(j.id)}"><span class="av">${esc(ini(j.nombre))}</span><div class="tx"><b>${esc(j.nombre)}</b><span class="mut">${j.nacimiento?age(j.nacimiento)+' años · '+fd(j.nacimiento):'Sin fecha de nacimiento'}${j.telefono?' · '+esc(j.telefono):''}</span></div>
+
+/* estado de conexión de cada joven */
+const normN=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+function presOf(j){const l=S.pres.filter(p=>(p.joven_id&&p.joven_id==j.id)||(p.nombre&&normN(p.nombre)==normN(j.nombre)));if(!l.length)return null;
+ const last=l.reduce((a,b)=>new Date(a.visto)>new Date(b.visto)?a:b);return{...last,app:l.some(x=>x.modo=='app'),push:l.some(x=>x.push),on:l.some(online)}}
+function hace(t){const m=Math.round((Date.now()-new Date(t).getTime())/6e4);if(m<60)return'hace '+Math.max(1,m)+' min';const h=Math.round(m/60);if(h<24)return'hace '+h+' h';const d=Math.round(h/24);return d==1?'ayer':d<7?'hace '+d+' días':'el '+fd(ds(new Date(t)))}
+function estadoHtml(j,corto){const p=presOf(j);if(!p)return`<span class="est"><i style="background:var(--line)"></i>${corto?'Sin app':'Aún no ha entrado'}</span>`;
+ return`<span class="est ${p.on?'on':''}"><i></i>${p.on?'En línea':'Activo '+hace(p.visto)}${corto?'':` · ${p.app?'app':'web'}${p.push?' · 🔔':''}`}</span>`}
+function jovList(){const mm=new Date().getMonth();const l=S.jov.filter(j=>jf=='todos'||(jf=='nobau'&&j.bautismo!='Sí')||(jf=='noes'&&j.espiritu!='Sí')||(jf=='cumple'&&j.nacimiento&&pd(j.nacimiento).getMonth()==mm)).filter(j=>!q||(j.nombre+' '+(j.telefono||'')).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>String(a.nombre).localeCompare(b.nombre));
+ $('#jl').innerHTML=l.length?l.map(j=>{const miss=JF.slice(0,6).filter(f=>!j[f[0]]).length;return`<div class="li" data-ej="${esc(j.id)}"><span class="av" style="position:relative">${esc(ini(j.nombre))}${presOf(j)?.on?'<b class="ond"></b>':''}</span><div class="tx"><b>${esc(j.nombre)}</b><span class="mut">${j.nacimiento?age(j.nacimiento)+' años · '+fd(j.nacimiento):'Sin fecha de nacimiento'}${j.telefono?' · '+esc(j.telefono):''}</span>${estadoHtml(j)}</div>
  <span class="chips" style="gap:3px">${j.bautismo=='Sí'?'<span class="tag">Bautizado</span>':''}${j.espiritu=='Sí'?'<span class="tag gr">E. Santo</span>':''}${j.servicio=='Sí'?'<span class="tag">Sirve</span>':''}${miss?`<span class="tag r">Faltan ${miss}</span>`:''}</span></div>`}).join(''):`<div class="empty">${S.jov.length?'Nadie coincide con la búsqueda.':'Aún no hay jóvenes. Comparte el link de registro o agrégalos con +.'}</div>`;
  $('#jl').querySelectorAll('[data-ej]').forEach(b=>b.onclick=()=>jovForm(S.jov.find(x=>x.id==b.dataset.ej)))}
-function wJov(m){jovList();
+function wJov(m){jovList();m.querySelectorAll('[data-jf]').forEach(b=>b.onclick=()=>{jf=jf==b.dataset.jf?'todos':b.dataset.jf;render(true)});
  $('#q').oninput=e=>{q=e.target.value;jovList()};
  m.querySelector('[data-nj]').onclick=()=>jovForm({});
  m.querySelector('[data-msg]').onclick=()=>msgSheet();
@@ -497,9 +510,12 @@ function vAnun(){const l=[...S.anun].sort((a,b)=>String(b.creado||b.fecha).local
 function wAnun(m){wirePres(m);m.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>composer(b.dataset.new?[b.dataset.new]:['notificacion']));
  m.querySelectorAll('[data-da]').forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='¿Seguro?';return}const a=S.anun.find(x=>x.id==b.dataset.da);if(a&&a.media_path)await db.storage.from('anuncios').remove([a.media_path]);await del('anuncios',b.dataset.da)})}
 const msgSheet=()=>composer(['whatsapp']);
-function composer(pre){const ch=new Set(pre),mes=new Date().getMonth();let mode='todos',sel=new Set();
+function composer(pre){const ch=new Set(pre),mes=new Date().getMonth();const sel=new Set(S.jov.filter(j=>phone(j.telefono)).map(j=>j.id));let fq='';
  const p=sheet('Nuevo anuncio',`<form class="f"><label>Enviar por<div class="chips">${CANALES.map(([k,n])=>`<button type="button" data-ch="${k}" aria-pressed="${ch.has(k)}">${n}</button>`).join('')}</div></label>
- <div id="para" class="f"><label>Para (WhatsApp y SMS)<div class="seg"><button type="button" data-md="todos" aria-pressed="true">Todos</button><button type="button" data-md="cumple" aria-pressed="false">Cumplen este mes</button><button type="button" data-md="elegir" aria-pressed="false">Elegir</button></div></label><div id="pick" class="card hide" style="max-height:180px;overflow-y:auto;padding:4px 12px"></div></div>
+ <div id="para" class="f" style="gap:8px"><div class="row"><b style="font-size:13px">Para (WhatsApp y SMS)</b><span class="sp"></span><span class="tag" id="nsel"></span></div>
+ <div class="chips"><button type="button" data-md="todos">Todos</button><button type="button" data-md="cumple">Cumplen este mes</button><button type="button" data-md="ninguno">Ninguno</button></div>
+ <input class="srch" id="fq" placeholder="Buscar nombre" style="font-size:15px;padding:9px 12px">
+ <div id="pick" class="card" style="max-height:230px;overflow-y:auto;padding:2px 12px;box-shadow:none"></div></div>
  <label>Plantilla<div class="chips">${Object.keys(PLANT).map(k=>`<button type="button" data-tp="${k}">${k}</button>`).join('')}</div></label>
  ${field(['tipo','Tipo','sel',TIPOS],'Anuncio')}${field(['titulo','Título','text',1])}
  <label>Mensaje <span style="font-weight:400">— {nombre} se cambia por el nombre en WhatsApp y SMS</span><textarea name="cuerpo"></textarea></label>
@@ -510,8 +526,12 @@ function composer(pre){const ch=new Set(pre),mes=new Date().getMonth();let mode=
   p.querySelector('#para').classList.toggle('hide',!ws);p.querySelector('#mlab').classList.toggle('hide',!pv);
   p.querySelector('#info').textContent=[ch.has('notificacion')&&`Notificación a ${S.subs.length} celulares`,ch.has('ventana')&&'ventana al abrir la app',ws&&'luego tocas WhatsApp o SMS en cada joven'].filter(Boolean).join(' · ')||'Elige al menos un canal.'};sync();
  p.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{ch.has(b.dataset.ch)?ch.delete(b.dataset.ch):ch.add(b.dataset.ch);sync()});
- p.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{mode=b.dataset.md;p.querySelectorAll('[data-md]').forEach(x=>x.setAttribute('aria-pressed',x==b));const pk=p.querySelector('#pick');pk.classList.toggle('hide',mode!='elegir');
-  if(mode=='elegir'){pk.innerHTML=S.jov.map(j=>`<label class="li" style="font-weight:500;color:var(--ink);display:flex"><input type="checkbox" value="${esc(j.id)}" ${sel.has(j.id)?'checked':''} style="width:20px;height:20px"> ${esc(j.nombre)}</label>`).join('')||'<div class="empty">Sin jóvenes.</div>';pk.querySelectorAll('input').forEach(c=>c.onchange=()=>c.checked?sel.add(c.value):sel.delete(c.value))}});
+ const pick=()=>{const pk=p.querySelector('#pick'),l=[...S.jov].sort((a,b)=>String(a.nombre).localeCompare(b.nombre)).filter(j=>!fq||normN(j.nombre).includes(normN(fq)));
+  pk.innerHTML=l.map(j=>{const t=phone(j.telefono);return`<label class="li" style="font-weight:500;color:var(--ink);display:flex;cursor:pointer;${t?'':'opacity:.5'}"><input type="checkbox" value="${esc(j.id)}" ${sel.has(j.id)?'checked':''} ${t?'':'disabled'} style="width:20px;height:20px;accent-color:var(--pri);flex:none"><span class="tx"><b>${esc(j.nombre)}</b><span class="mut">${t?esc(j.telefono):'Sin teléfono'}</span></span>${estadoHtml(j,1)}</label>`}).join('')||'<div class="empty">Sin jóvenes.</div>';
+  pk.querySelectorAll('input').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.value):sel.delete(c.value);cnt()});cnt()};
+ const cnt=()=>{p.querySelector('#nsel').textContent=sel.size+' seleccionado'+(sel.size==1?'':'s')};pick();
+ p.querySelector('#fq').oninput=e=>{fq=e.target.value;pick()};
+ p.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{sel.clear();const md=b.dataset.md;S.jov.filter(j=>phone(j.telefono)&&(md=='todos'||(md=='cumple'&&j.nacimiento&&pd(j.nacimiento).getMonth()==mes))).forEach(j=>sel.add(j.id));pick()});
  p.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const[t,c]=PLANT[b.dataset.tp];fm.titulo.value=t;fm.cuerpo.value=c});
  fi.onchange=()=>{const f=fi.files[0],pv=fm.querySelector('#mpv');if(!f){pv.innerHTML='';return}
   if(f.type.startsWith('video/')&&f.size>50*1024*1024){toast('El video pesa más de 50 MB. Usa uno más corto.');fi.value='';pv.innerHTML='';return}
@@ -527,11 +547,21 @@ function composer(pre){const ch=new Set(pre),mes=new Date().getMonth();let mode=
    msgs.push('publicado en el muro');if(ch.has('ventana'))msgs.push('ventana activa');
    if(ch.has('notificacion')){let r;try{r=await db.functions.invoke('anuncios',{body:{id}})}catch(x){r={error:x}}msgs.push(r.error?'la notificación no salió':'notificación a '+(r.data?.enviados??0)+' celulares')}}
   b.disabled=false;b.textContent='Enviar';if(msgs.length)toast('Listo: '+msgs.join(' · '));
-  if(ch.has('whatsapp')||ch.has('sms')){const l=mode=='todos'?S.jov:mode=='cumple'?S.jov.filter(j=>j.nacimiento&&pd(j.nacimiento).getMonth()==mes):S.jov.filter(j=>sel.has(j.id));const out=p.querySelector('#out');
-   if(!l.length){out.innerHTML='<div class="empty">No hay destinatarios.</div>';return}
+  if(ch.has('whatsapp')||ch.has('sms')){const l=S.jov.filter(j=>sel.has(j.id)&&phone(j.telefono)).sort((a,b)=>String(a.nombre).localeCompare(b.nombre));const out=p.querySelector('#out');
+   if(!l.length){out.innerHTML='<div class="empty">Selecciona al menos un joven con teléfono.</div>';return}
    const base=(o.titulo?'*'+o.titulo+'*\n':'')+(o.cuerpo||'')+(md.media_url?'\n'+md.media_url:'');
-   out.innerHTML=`<div class="hd" style="margin-top:14px"><h3>Enviar uno por uno</h3><span class="mut">${l.length}</span></div>`+l.map(j=>{const t=phone(j.telefono),m=base.replaceAll('{nombre}',String(j.nombre).split(' ')[0]),ms=m.replace(/\*/g,'');return`<div class="li"><span class="av">${esc(ini(j.nombre))}</span><div class="tx"><b>${esc(j.nombre)}</b><span class="mut">${t?esc(j.telefono):'Sin teléfono'}</span></div>${t?`${ch.has('whatsapp')?`<a class="btn sm in" target="_blank" href="https://wa.me/${t}?text=${encodeURIComponent(m)}" data-s>WhatsApp</a>`:''}${ch.has('sms')?`<a class="btn sm g" href="sms:+${t}?&body=${encodeURIComponent(ms)}" data-s>SMS</a>`:''}`:''}</div>`}).join('');
-   out.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>a.closest('.li').classList.add('sent')));out.scrollIntoView({behavior:'smooth'})}
+   const msgFor=j=>base.replaceAll('{nombre}',String(j.nombre).split(' ')[0]);let k=0;
+   const nums=l.map(j=>'+'+phone(j.telefono)),gen=base.replaceAll('{nombre}','').replace(/\s+,/g,',').replace(/^(\*[^\n]*\*\n)?\s*,\s*/,'$1').replace(/\*/g,'');
+   const smsAll=isIOS?`sms:/open?addresses=${nums.join(',')}&body=${encodeURIComponent(gen)}`:`sms:${nums.join(',')}?body=${encodeURIComponent(gen)}`;
+   out.innerHTML=`<div class="card" style="margin-top:14px;background:var(--pri2);box-shadow:none"><div class="hd"><span class="hi">${ic('meg')}</span><h3>Envío masivo · ${l.length}</h3></div>
+   ${ch.has('whatsapp')?`<p class="mut" style="margin:0 0 8px">WhatsApp abre un chat a la vez: toca el botón, envía y vuelve aquí; el botón pasa solo al siguiente joven.</p><a class="btn in" id="wanext" target="_blank" style="width:100%;min-height:48px"></a>`:''}
+   ${ch.has('sms')?`<a class="btn ${ch.has('whatsapp')?'g':''}" href="${smsAll}" style="width:100%;margin-top:8px;min-height:46px">SMS a los ${l.length} de una vez</a>`:''}</div>
+   <div class="hd" style="margin-top:14px"><h3>O uno por uno</h3><span class="mut">${l.length}</span></div>`+l.map(j=>{const t=phone(j.telefono),m=base.replaceAll('{nombre}',String(j.nombre).split(' ')[0]),ms=m.replace(/\*/g,'');return`<div class="li"><span class="av">${esc(ini(j.nombre))}</span><div class="tx"><b>${esc(j.nombre)}</b><span class="mut">${t?esc(j.telefono):'Sin teléfono'}</span></div>${t?`${ch.has('whatsapp')?`<a class="btn sm in" target="_blank" href="https://wa.me/${t}?text=${encodeURIComponent(m)}" data-s>WhatsApp</a>`:''}${ch.has('sms')?`<a class="btn sm g" href="sms:+${t}?&body=${encodeURIComponent(ms)}" data-s>SMS</a>`:''}`:''}</div>`}).join('');
+   out.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>a.closest('.li').classList.add('sent')));
+   const wn=out.querySelector('#wanext');const upd=()=>{if(!wn)return;if(k>=l.length){wn.textContent='✓ Enviado a los '+l.length;wn.removeAttribute('href');wn.classList.remove('in');wn.classList.add('g');return}
+    const j=l[k];wn.href=`https://wa.me/${phone(j.telefono)}?text=${encodeURIComponent(msgFor(j))}`;wn.textContent=(k?'Siguiente: ':'Empezar: ')+String(j.nombre).split(' ').slice(0,2).join(' ')+` (${k+1} de ${l.length})`};
+   if(wn){upd();wn.addEventListener('click',()=>{if(k>=l.length)return;const rows=out.querySelectorAll('.li');rows[k]?.classList.add('sent');k++;setTimeout(upd,300)})}
+   out.scrollIntoView({behavior:'smooth'})}
   else close()}}
 
 
