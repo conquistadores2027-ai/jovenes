@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jóvenes IPUC Carolina</title>
+<meta name="claude:search" content="App de gestión para el comité de jóvenes de una iglesia: saldo de caja, ingresos y egresos con reporte mensual, tareas, calendario, actividades espirituales y sociales, registro de jóvenes y envío de mensajes por WhatsApp y SMS. Tiene un formulario público de registro y un panel privado para el comité. Diseño institucional azul marino con detalles dorados, pensado para el celular y el computador.">
+<link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0B2D4F">
+<script>try{var t=JSON.parse(localStorage.getItem('ipuc-tema'));if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   SISTEMA DE DISEÑO · Jóvenes IPUC Carolina
+   Todos los módulos usan estas variables y componentes.
+   ========================================================= */
+:root{color-scheme:light;
+ /* colores institucionales */
+ --navy:#123B63;--deep:#0B2D4F;--mid:#28618F;--soft:#EAF1F7;--white:#FFFFFF;--gold:#D6B46A;--gold-ink:#9A7a32;--gold-soft:#F7F0DF;
+ --text:#283548;--bg-app:#F3F5F8;--ok:#39856B;--ok-soft:#E5F1EC;--bad:#C65B5B;--bad-soft:#F8E8E8;
+ /* roles (los usan todos los componentes) */
+ --bg:var(--bg-app);--card:var(--white);--ink:var(--text);--mut:#677589;--line:#DCE5EE;
+ --pri:var(--navy);--pri2:var(--soft);--pri3:var(--mid);--acc:var(--gold-ink);--in:var(--ok);--out:var(--bad);
+ --grad:linear-gradient(150deg,var(--deep) 0%,var(--navy) 55%,#1B4D7C 100%);
+ /* tipografía */
+ --h:'Montserrat',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;
+ /* forma */
+ --r-sm:9px;--r:12px;--r-lg:16px;--r-pill:99px;
+ --sh-1:0 1px 2px rgba(11,45,79,.05);--sh-2:0 1px 2px rgba(11,45,79,.05),0 6px 18px -8px rgba(11,45,79,.14);--sh-3:0 18px 40px -18px rgba(11,45,79,.35);
+ /* espaciado */
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;
+ --ease:cubic-bezier(.2,.7,.2,1)}
+/* paletas que cada persona puede elegir (sobrias) */
+:root[data-tema=cielo]{--navy:#1F5A8C;--deep:#163F63;--mid:#3478AE;--soft:#E8F2FA}
+:root[data-tema=vino]{--navy:#6B2D43;--deep:#4C1E30;--mid:#8C4560;--soft:#F6EAEE}
+:root[data-tema=bosque]{--navy:#2D5C4E;--deep:#1E4238;--mid:#3F7765;--soft:#E7F1ED}
+:root[data-tema=grafito]{--navy:#38475A;--deep:#262F3C;--mid:#55667D;--soft:#ECEFF3}
+:root[data-tema=arena]{--navy:#7A5C2E;--deep:#58411F;--mid:#977443;--soft:#F5EFE4}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--h);margin:0;line-height:1.15;color:inherit;letter-spacing:-.2px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--pri3)}
+:focus-visible{outline:2px solid var(--mid);outline-offset:2px}
+.hide{display:none!important}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- estructura ---------- */
+#app{display:grid;grid-template-rows:auto 1fr auto;grid-template-areas:"hdr" "main" "nav";height:100dvh}
+header{grid-area:hdr;position:relative;background:var(--grad);color:#fff;padding:12px 16px 18px;display:flex;align-items:center;gap:12px;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(120px 90px at 60px 50%,rgba(70,140,210,.35),transparent 70%);pointer-events:none}
+header::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-1px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 15 Q200 -4 400 9' fill='none' stroke='%23D6B46A' stroke-width='1.6'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+header>*{position:relative}
+.logo{height:58px;width:auto;flex:none;display:block;border-radius:12px;border:1px solid rgba(214,180,106,.6);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.vr{width:1px;align-self:stretch;margin:6px 0;background:rgba(255,255,255,.28);flex:none}
+header .t{flex:1}
+header h1{font-size:18px;font-weight:700;color:#fff}
+header h1 em,.reg h1 em{font-style:normal;color:var(--gold)}
+header small{display:block;color:rgba(255,255,255,.78);font-size:12px;margin-top:3px;line-height:1.3}
+.hr{display:grid;justify-items:end;gap:6px;flex:none}
+#bell{position:relative;width:38px;height:38px;border-radius:var(--r);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;display:grid;place-items:center}
+#bell svg{width:20px;height:20px}
+#bn{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;border-radius:10px;background:var(--gold);color:var(--deep);font:700 11px/19px var(--b);padding:0 5px;text-align:center}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:var(--r-pill);padding:4px 10px;font:600 12.5px var(--h);white-space:nowrap;color:#fff}
+main{grid-area:main;overflow-y:auto;padding:14px 12px 18px;display:flex;flex-direction:column;gap:12px}
+main>*{flex-shrink:0;animation:up .25s var(--ease) both}
+nav{grid-area:nav;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;background:var(--deep);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 6px;font-size:10.5px;letter-spacing:-.1px;color:rgba(255,255,255,.72);min-height:52px;border-radius:var(--r);transition:background .2s,color .2s}
+nav button[aria-current=true]{background:var(--mid);color:#fff;font-weight:600;box-shadow:inset 0 -2px 0 var(--gold)}
+nav svg{width:21px;height:21px}
+@media(min-width:960px){
+ #app{grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"hdr hdr" "nav main"}
+ header{padding:14px 28px 20px}.logo{height:64px}header h1{font-size:21px}
+ nav{grid-template-columns:1fr;align-content:start;gap:4px;padding:18px 12px;background:var(--card);border-right:1px solid var(--line)}
+ nav button{flex-direction:row;justify-content:flex-start;gap:12px;padding:0 14px;font-size:14px;min-height:44px;color:var(--mut)}
+ nav button:hover{background:var(--pri2);color:var(--pri)}
+ nav button[aria-current=true]{background:var(--pri2);color:var(--pri);box-shadow:inset 3px 0 0 var(--gold)}
+ main{padding:24px 28px 32px}
+ main>*{width:100%;max-width:880px;align-self:center}
+}
+
+/* ---------- componentes ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--sh-2)}
+.row{display:flex;align-items:center;gap:var(--s2)}
+.sp{flex:1}
+.mut{color:var(--mut);font-size:13px}
+.big{font:700 32px/1 var(--h);letter-spacing:-.6px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.hd h3{font-size:16px;font-weight:700;flex:1;color:var(--pri)}
+.hd>.hi{width:30px;height:30px;border-radius:9px;background:var(--pri2);color:var(--pri);display:grid;place-items:center;flex:none}
+.hd>.hi svg{width:17px;height:17px}
+.hd>.seg{padding:2px}.hd>.seg button{padding:5px 8px;font-size:12px;min-height:30px}
+.empty{color:var(--mut);font-size:13px;padding:8px 0}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:var(--r);background:var(--pri);color:#fff;font-weight:600;font-size:14px;text-decoration:none;box-shadow:var(--sh-1);transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6}
+.btn.g{background:var(--card);color:var(--pri);border:1px solid var(--line)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.w{background:#fff;color:var(--pri);border:0}
+.btn.pos{color:var(--ok)}.btn.neg{color:var(--bad)}
+.btn.in{background:var(--in);color:#fff}.btn.out{background:var(--out);color:#fff}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px;border-radius:var(--r-sm)}
+.ib{width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--pri2);color:var(--pri);flex:none}
+.ib svg{width:18px;height:18px}
+/* segmentos y chips */
+.seg{display:flex;background:var(--pri2);border-radius:var(--r);padding:3px;gap:2px;overflow-x:auto;border:1px solid var(--line)}
+.seg button{flex:1;padding:7px 10px;border-radius:var(--r-sm);font-size:13px;font-weight:600;color:var(--pri3);white-space:nowrap;min-height:34px;transition:background .2s}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--pri);box-shadow:var(--sh-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:7px 13px;border-radius:var(--r-pill);background:var(--card);border:1px solid var(--line);color:var(--pri3);font-weight:600;font-size:13px;min-height:34px}
+.chips button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+/* listas */
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}
+.li .tx{flex:1}
+.li>.chips{max-width:46%;justify-content:flex-end}
+.li .tx b{font-weight:600;display:block;font-size:14.5px;color:var(--ink)}
+.ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--pri2);color:var(--pri)}
+.ico svg{width:18px;height:18px}
+.ico.g{background:var(--gold-soft);color:var(--gold-ink)}.ico.k{background:var(--ok-soft);color:var(--ok)}.ico.r{background:var(--bad-soft);color:var(--bad)}
+.ck{width:24px;height:24px;border-radius:8px;border:2px solid var(--pri3);flex:none;display:grid;place-items:center;transition:background .15s}
+.ck.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.ck svg{width:14px;height:14px}
+.done b{text-decoration:line-through;color:var(--mut)!important}
+.av{width:38px;height:38px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font:700 13px var(--h);flex:none;border:1px solid var(--line)}
+/* etiquetas y estados */
+.tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:var(--r-pill);background:var(--pri2);color:var(--pri);white-space:nowrap;display:inline-block}
+.tag.r{background:var(--bad-soft);color:var(--bad)}
+.tag.gr{background:var(--ok-soft);color:var(--ok)}
+.tag.au{background:var(--gold-soft);color:var(--gold-ink)}
+.amt{font:600 15px var(--h);white-space:nowrap}
+.amt.in{color:var(--in)}.amt.out{color:var(--out)}
+/* tarjeta destacada (saldo, tema) */
+.hero{position:relative;background:var(--grad);color:#fff;border:0;box-shadow:var(--sh-3);overflow:hidden}
+.hero>*{position:relative;z-index:1}
+.hero .mut{color:rgba(255,255,255,.75)}
+.hero h2{color:#fff}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kp div{background:rgba(255,255,255,.94);color:var(--ink);border-radius:var(--r);padding:9px 10px;display:grid;gap:1px}
+.kp div:nth-child(2){background:var(--gold-soft)}
+.kp span{color:var(--mut);font-size:12px;line-height:1.25}
+.kp b{display:block;font:700 15px var(--h);color:var(--pri)}
+.kp div:nth-child(2) b{color:var(--gold-ink)}
+/* métricas pequeñas */
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mini{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.mini b{font:700 16px var(--h);display:block;color:var(--pri)}
+.mini.ic{display:grid;gap:2px}.mini.ic .mut{white-space:nowrap;font-size:12px}
+.mini.ic svg{width:20px;height:20px;color:var(--pri3);margin-bottom:2px}
+/* alerta */
+.alrt{text-align:left;width:100%;display:flex;gap:12px;align-items:center}
+.alrt .bx{width:40px;height:40px;border-radius:var(--r);background:var(--gold-soft);color:var(--gold-ink);display:grid;place-items:center;flex:none;border:1px solid #EAD9AE}
+.alrt .bx svg{width:20px;height:20px}
+.alrt b{font:700 15px var(--h);display:block;color:var(--pri)}
+.alrt>svg{width:20px;height:20px;flex:none;color:var(--mut)}.alrt .mut{display:block}
+/* formularios */
+.f{display:grid;gap:14px}
+.f label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--text)}
+.f input,.f select,.f textarea,.srch{font-size:16px;padding:11px 13px;border-radius:var(--r);border:1px solid var(--line);background:#FBFCFE;color:var(--ink);width:100%;transition:border-color .15s,box-shadow .15s}
+.f input:focus,.f select:focus,.f textarea:focus,.srch:focus{outline:none;border-color:var(--mid);box-shadow:0 0 0 3px rgba(40,97,143,.15)}
+.f textarea{min-height:96px;resize:vertical}
+.srch{flex:1;background:var(--card)}
+main>.srch{flex:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.yn{display:flex;gap:8px}
+.yn button{flex:1;min-height:44px;border-radius:var(--r);border:1px solid var(--line);background:#FBFCFE;font-weight:600;color:var(--text)}
+.yn button[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+/* modal y avisos */
+#sh{position:fixed;inset:0;background:rgba(11,45,79,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;backdrop-filter:blur(2px)}
+#sh .pn{background:var(--card);width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:var(--sh-3);animation:up .25s var(--ease)}
+#sh .pn::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:-6px auto 12px}
+@media(min-width:700px){#sh{align-items:center}#sh .pn{border-radius:20px}#sh .pn::before{display:none}}
+#sh .pn>.row:first-child{margin-bottom:14px}
+#sh h2{font-size:19px;flex:1;color:var(--pri)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:11px 16px;border-radius:var(--r);font-size:14px;z-index:30;max-width:90vw;box-shadow:var(--sh-3);border-left:3px solid var(--gold)}
+/* calendario */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dn{font-size:11px;text-align:center;color:var(--mut);font-weight:600;padding-bottom:2px}
+.cal button{aspect-ratio:1/1.05;border-radius:10px;background:var(--bg);border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:5px;font-weight:600;font-size:14px;gap:3px;color:var(--text)}
+.cal button:hover{border-color:var(--line)}
+.cal button.o{opacity:.35}
+.cal button.td{background:var(--pri);color:#fff;box-shadow:inset 0 -2px 0 var(--gold)}
+.cal .ds{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;padding:0 2px}
+.cal .ds i{width:6px;height:6px;border-radius:50%}
+.mth{display:flex;align-items:center;gap:6px}
+.mth h3{font-size:17px;text-align:center;flex:1;text-transform:capitalize;color:var(--pri)}
+/* gráficos */
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;font-size:12px;color:var(--mut)}
+.bar .b{display:grid;gap:2px}
+.bar .b i{display:block;height:7px;border-radius:4px;min-width:2px}
+.bar.cur{color:var(--pri);font-weight:700}
+.lg{display:flex;gap:12px;font-size:12px;color:var(--mut);align-items:center}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* línea de tiempo */
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:16px;display:grid;gap:14px}
+.tl .it{position:relative}
+.tl .it::before{content:"";position:absolute;left:-23px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--gold)}
+/* colores elegibles */
+.temas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.temas button{display:grid;justify-items:center;gap:5px;font-size:11px;color:var(--mut);font-weight:600}
+.temas i{width:38px;height:38px;border-radius:50%;display:block;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.temas button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--gold)}
+.temas button[aria-pressed=true]{color:var(--ink)}
+/* medios y firma */
+.media{width:100%;max-height:420px;object-fit:cover;border-radius:var(--r-lg);display:block;margin-top:10px;background:#000;border:1px solid var(--line)}
+img.media{background:none;object-fit:contain;max-height:none}
+.prev{max-width:100%;max-height:180px;border-radius:var(--r);display:block}
+.sent{opacity:.5}
+.firma{text-align:center;font-size:12px;color:var(--mut);margin:16px 0 4px}
+.firma b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--navy);color:var(--gold);font:700 10px var(--h);vertical-align:-6px;margin-right:6px}
+/* pasos numerados */
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+ol.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start}
+ol.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font:700 13px/26px var(--h);text-align:center;flex:none}
+/* página pública de los jóvenes */
+.reg{min-height:100dvh;background:var(--grad) top/100% 300px no-repeat,var(--bg);padding:18px 14px 40px;position:relative}
+.reg::before{content:"";position:absolute;left:0;right:0;top:282px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 22' preserveAspectRatio='none'%3E%3Cpath d='M0 22 L0 14 Q200 -6 400 10 L400 22z' fill='%23F3F5F8'/%3E%3Cpath d='M0 14 Q200 -6 400 10' fill='none' stroke='%23D6B46A' stroke-width='1.6'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.reg .in{max-width:560px;margin:0 auto;position:relative}
+.reg .brand{text-align:center;color:#fff;padding:2px 0 16px}
+.reg .brand img{height:112px;width:auto;display:block;margin:0 auto 14px;border-radius:16px;border:1px solid rgba(214,180,106,.65);box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.reg h1{color:#fff;font-size:28px;font-weight:700}
+.reg .sub{color:rgba(255,255,255,.82);margin:6px 0 0;font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px}
+.reg .sub::before,.reg .sub::after{content:"";width:26px;height:1px;background:var(--gold)}
+.reg #rt{color:#fff;font:600 15px var(--h);margin:12px 0 0}
+.reg #rt:empty{display:none}
+.reg>.in>.card{box-shadow:var(--sh-3);padding:18px}
+.reg h2{color:var(--pri)}
+</style>
+</head>
+<body>
+
+<div id="app" class="hide">
+<header>
+ <img class="logo" src="logo-ipuc.png" alt="Logo de la Iglesia Pentecostal Unida de Colombia">
+ <span class="vr"></span>
+ <div class="t"><h1>Jóvenes<br><em>IPUC Carolina</em></h1><small id="lema">Dios no ha terminado contigo</small></div>
+ <div class="hr"><button id="bell" aria-label="Alertas"><svg class="i" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z M10 21a2 2 0 0 0 4 0"/></svg><span id="bn" class="hide"></span></button>
+ <span class="chip" id="hsaldo">—</span></div>
+</header>
+<main id="main"><div class="card"><p class="mut" id="ld">Cargando datos…</p></div></main>
+<nav id="nav"></nav>
+</div>
+
+<div id="reg" class="reg hide"><div class="in">
+ <div class="brand"><img src="logo-ipuc.png" alt="Logo de la Iglesia Pentecostal Unida de Colombia">
+ <h1>Jóvenes <em>IPUC</em> Carolina</h1>
+ <p class="sub">Dios no ha terminado contigo</p>
+ <p id="rt">Únete a los jóvenes</p></div>
+ <div class="card" id="regc"></div>
+ <p class="firma"><b>EG</b>Desarrollado por <strong>EG Aplicaciones</strong></p>
+</div></div>
+
+<div id="sh" class="hide"><div class="pn" id="shp"></div></div>
+<div id="toast" class="hide"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="'+(/registro/i.test(location.pathname)?'manifest.json':'manifest-comite.json')+'">');
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n||0);
+const p2=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const today=()=>ds(new Date());
+const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,(b||1)-1,c||1)};
+const ym=s=>String(s).slice(0,7);
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const mName=m=>{const d=pd(m+'-01');return MES[d.getMonth()]+' '+d.getFullYear()};
+const addM=(m,k)=>{const d=pd(m+'-01');d.setMonth(d.getMonth()+k);return ds(d).slice(0,7)};
+const fd=s=>{if(!s)return'';const d=pd(s);return d.getDate()+' '+MES[d.getMonth()].slice(0,3)};
+const wd=s=>['dom','lun','mar','mié','jue','vie','sáb'][pd(s).getDay()];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const age=s=>{if(!s)return'';const b=pd(s),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()==b.getMonth()&&n.getDate()<b.getDate()))a--;return a};
+const phone=t=>{let d=String(t||'').replace(/\D/g,'');if(d.length==10&&d[0]=='3')d='57'+d;return d};
+const ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const I={
+ home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+ fin:'M3 7h18v11H3z M12 10a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5 M3 10h2 M19 15h2',
+ jov:'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1 M9.5 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6 M21 19v-1a4 4 0 0 0-3-3.8 M15 5.2a3 3 0 0 1 0 5.6',
+ esp:'M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5c0 2 1 3 2 3c0-3-1-5 1-8.5z',
+ soc:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+ cal:'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4',
+ meg:'M3 10v4a1 1 0 0 0 1 1h2l6 4V5L6 9H4a1 1 0 0 0-1 1z M16 9a3 3 0 0 1 0 6 M19 6a7 7 0 0 1 0 12',
+ bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z M10 21a2 2 0 0 0 4 0', phone:'M7 3h10v18H7z M11 18h2', lap:'M5 5h14v10H5z M2 19h20', cake:'M4 21h16 M5 21v-7h14v7 M5 16c2 1.5 4 1.5 7 0c3 1.5 5 1.5 7 0 M12 14v-3 M12 8a1.2 1.2 0 0 1-1-1.6L12 4l1 2.4A1.2 1.2 0 0 1 12 8',
+ book:'M2 6c3-1.5 6.5-1.5 10 1c3.5-2.5 7-2.5 10-1v13c-3-1.5-6.5-1.5-10 1c-3.5-2.5-7-2.5-10-1z M12 7v13', dn:'M12 4v12 M7 11l5 5 5-5 M5 20h14', upa:'M12 20V8 M7 13l5-5 5 5 M5 4h14', task:'M4 4h16v16H4z M8 12l3 3 5-6', gift:'M4 11h16v9H4z M3 7h18v4H3z M12 7v13 M12 7c-2-4-6-3-5 0 M12 7c2-4 6-3 5 0', star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', heart:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+ plus:'M12 5v14 M5 12h14', chk:'M5 12l5 5 9-10', l:'M15 6l-6 6 6 6', r:'M9 6l6 6-6 6', x:'M6 6l12 12 M18 6L6 18',
+ msg:'M4 5h16v11H8l-4 4z', link:'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1', imp:'M12 4v11 M7 10l5 5 5-5 M5 20h14'
+};
+const kico=x=>{const t=String(x.t||'');const[k,c]=/^Cumpleaños/.test(t)?['cake','g']:/^Culto/.test(t)?['book','']:/^Tarea/.test(t)?['task','r']:/^Nuevo/.test(t)?['jov','k']:['cal',''];return`<span class="ico ${c}">${ic(k)}</span>`};
+const ic=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
+
+const S={ofr:[],pres:[],anun:[],subs:[],com:[],jov:[],mov:[],tar:[],age:[],acts:[],votos:[],cultos:[],temas:[],cfg:{}};
+const COL={jovenes:'jov',mov:'mov',tareas:'tar',agenda:'age',acts:'acts',votos:'votos',cultos:'cultos',temas:'temas',config:'cfgA',comite:'com',anuncios:'anun',suscripciones:'subs',presencia:'pres',ofrendas:'ofr'};
+let db=null,user=null,tab='inicio',finM=today().slice(0,7),calM=finM,tF='p',finSeg='mov',espSeg='cultos',socSeg='Cumpleaños',q='';
+
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2600)};
+const K2C=Object.fromEntries(Object.entries(COL).map(([c,k])=>[k,c]));
+async function load(c){const k=COL[c];if(!k)return;const{data,error}=await db.from(c).select('*');if(error)return;if(k=='cfgA')S.cfg=data.find(x=>x.id=='main')||{};else S[k]=data;if($('#sh').classList.contains('hide'))render()}
+async function put(col,id,data){const{error}=await db.from(col).upsert({...data,id});if(error){toast('No se pudo guardar: '+error.message);return false}await load(col);return true}
+async function del(col,id){const{error}=await db.from(col).delete().eq('id',id);if(error)toast('No se pudo borrar');else await load(col)}
+
+
+/* colores de la app */
+const TEMAS=[['ipuc', 'IPUC', 'linear-gradient(150deg,#0B2D4F,#123B63)'], ['cielo', 'Cielo', 'linear-gradient(150deg,#163F63,#1F5A8C)'], ['vino', 'Vino', 'linear-gradient(150deg,#4C1E30,#6B2D43)'], ['bosque', 'Bosque', 'linear-gradient(150deg,#1E4238,#2D5C4E)'], ['grafito', 'Grafito', 'linear-gradient(150deg,#262F3C,#38475A)'], ['arena', 'Arena', 'linear-gradient(150deg,#58411F,#7A5C2E)']];
+const FIRMA='<p class="firma"><b>EG</b>Desarrollado por <strong>EG Aplicaciones</strong></p>';
+function setTema(k){document.documentElement.dataset.tema=k;try{localStorage.setItem('ipuc-tema',JSON.stringify(k))}catch(e){}}
+function temaPicker(){const cur=document.documentElement.dataset.tema||'ipuc';return`<div class="temas">${TEMAS.map(([k,n,g])=>`<button type="button" data-tm="${k}" aria-pressed="${k==cur}" aria-label="Color ${n}"><i style="background:${g}"></i>${n}</button>`).join('')}</div>`}
+function wireTema(root){root.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{setTema(b.dataset.tm);root.querySelectorAll('[data-tm]').forEach(x=>x.setAttribute('aria-pressed',x==b))})}
+
+/* ---------- hoja (modal) y formularios ---------- */
+function sheet(title,html){$('#shp').innerHTML=`<div class="row"><h2>${esc(title)}</h2><button class="ib" data-x aria-label="Cerrar">${ic('x')}</button></div>`+html;$('#sh').classList.remove('hide');$('#shp').querySelector('[data-x]').onclick=close;return $('#shp')}
+const close=()=>$('#sh').classList.add('hide');
+$('#sh').addEventListener('click',e=>{if(e.target.id=='sh')close()});
+function field(f,v){const[n,l,t,o]=f;v=v??'';
+ if(t=='sel')return`<label>${l}<select name="${n}">${o.map(x=>`<option${x==v?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+ if(t=='area')return`<label>${l}<textarea name="${n}">${esc(v)}</textarea></label>`;
+ if(t=='yn')return`<label>${l}<div class="yn" data-yn="${n}">${['Sí','No'].map(x=>`<button type="button" aria-pressed="${x==v}">${x}</button>`).join('')}</div></label>`;
+ return`<label>${l}<input name="${n}" type="${t||'text'}" ${t=='number'?'inputmode="numeric" min="0" step="any"':''} value="${esc(v)}"${o?' required':''}></label>`}
+function wireYN(root){root.querySelectorAll('[data-yn]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))}))}
+function readF(fm){const o=Object.fromEntries(new FormData(fm));fm.querySelectorAll('[data-yn]').forEach(g=>{const b=g.querySelector('[aria-pressed=true]');o[g.dataset.yn]=b?b.textContent:''});return o}
+function form(title,fields,vals,save,remove,extra=''){
+ const p=sheet(title,`<form class="f">${fields.map(f=>field(f,vals[f[0]])).join('')}${extra}<div class="row" style="margin-top:4px">${remove?'<button type="button" class="btn g" data-del style="color:var(--out)">Borrar</button>':''}<span class="sp"></span><button class="btn">Guardar</button></div></form>`);
+ const fm=p.querySelector('form');wireYN(fm);
+ fm.onsubmit=async e=>{e.preventDefault();const b=fm.querySelector('.btn:last-child');b.disabled=true;const o=readF(fm);if(await save(o)!==false){close();render()}b.disabled=false};
+ if(remove)p.querySelector('[data-del]').onclick=async()=>{const b=p.querySelector('[data-del]');if(b.dataset.c){await remove();close();render()}else{b.dataset.c=1;b.textContent='¿Seguro? Toca otra vez'}};
+ return p}
+
+/* ---------- cálculos ---------- */
+const sum=(a,t)=>a.filter(m=>m.tipo==t).reduce((s,m)=>s+(+m.valor||0),0);
+const saldo=()=>(+S.cfg.saldo_inicial||0)+sum(S.mov,'Ingreso')-sum(S.mov,'Egreso');
+const inM=m=>S.mov.filter(x=>ym(x.fecha)==m);
+function itemsOn(d){const out=[],md=d.slice(5),dt=pd(d);
+ S.cultos.filter(c=>c.fecha==d).forEach(c=>out.push({c:'var(--pri)',t:'Culto: '+(c.tema||''),s:c.predicador||''}));
+ S.age.filter(a=>a.fecha==d).forEach(a=>out.push({c:a.tipo=='Social'?'var(--acc)':a.tipo=='Espiritual'?'var(--pri)':'var(--ok)',t:a.texto,s:a.tipo||'Nota',a}));
+ S.tar.filter(t=>t.fecha==d&&!t.hecha).forEach(t=>out.push({c:'var(--ok)',t:'Tarea: '+t.titulo,s:t.resp||''}));
+ S.jov.filter(j=>j.nacimiento&&j.nacimiento.slice(5)==md).forEach(j=>out.push({c:'var(--acc)',t:'Cumpleaños de '+j.nombre,s:'Cumple '+(dt.getFullYear()-pd(j.nacimiento).getFullYear())}));
+ S.acts.filter(a=>a.rec&&a.ancla).forEach(a=>{const diff=Math.round((dt-pd(a.ancla))/864e5);const n=a.rec=='Cada 15 días'?14:a.rec=='Cada semana'?7:0;if(n&&diff>=0&&diff%n==0)out.push({c:a.area=='Social'?'var(--acc)':'var(--pri)',t:a.titulo,s:a.rec})});
+ return out}
+function upcoming(n=14){const r=[];const d=new Date();for(let i=0;i<n;i++){const s=ds(d);itemsOn(s).forEach(x=>r.push({...x,d:s}));d.setDate(d.getDate()+1)}return r}
+
+/* ---------- navegación ---------- */
+const TABS=[['inicio','Inicio','home'],['fin','Finanzas','fin'],['jov','Jóvenes','jov'],['anun','Anuncios','meg'],['esp','Espiritual','esp'],['soc','Social','soc'],['cal','Agenda','cal']];
+function nav(){$('#nav').innerHTML=TABS.map(([k,l,i])=>`<button data-t="${k}" aria-current="${k==tab}">${ic(i)}${l}</button>`).join('');$('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;q='';try{localStorage.setItem('ipuc-tab',tab)}catch(e){}nav();render(true)})}
+
+function render(full){
+ $('#hsaldo').textContent=money(saldo());{const n=alerts().length,b=$('#bn');b.textContent=n>9?'9+':n;b.classList.toggle('hide',!n)}
+ if(S.cfg.lema)$('#lema').textContent=S.cfg.lema;
+ if(tab=='jov'&&!full&&$('#jl')){jovList();return}
+ const m=$('#main'),y=m.scrollTop;m.innerHTML=({inicio:vInicio,fin:vFin,jov:vJov,anun:vAnun,esp:vEsp,soc:vSoc,cal:vCal}[tab])();
+ m.insertAdjacentHTML('beforeend',FIRMA);
+ m.scrollTop=render.last==tab?y:0;render.last=tab;({inicio:wInicio,fin:wFin,jov:wJov,anun:wAnun,esp:wEsp,soc:wSoc,cal:wCal}[tab])(m)}
+
+
+/* ofrenda del sábado (solo informativa, no suma a la caja) */
+function lastSat(d=today()){const x=pd(d);x.setDate(x.getDate()-((x.getDay()+1)%7));return ds(x)}
+function ofrCard(){const sat=lastSat(),o=S.ofr.find(x=>x.fecha==sat),hist=[...S.ofr].filter(x=>x.fecha!=sat).sort((a,b)=>b.fecha.localeCompare(a.fecha)).slice(0,4);
+ return`<div class="card"><div class="hd"><span class="hi">${ic('gift')}</span><h3>Ofrenda del sábado</h3><span class="tag au">Informativa</span></div>
+ <div class="row" style="align-items:flex-end"><div class="sp"><span class="mut">Sábado ${fd(sat)}</span><div class="big" style="font-size:28px;color:${o?'var(--pri)':'var(--mut)'};margin-top:4px">${o?money(o.valor):'Sin registrar'}</div>${o&&o.nota?`<span class="mut">${esc(o.nota)}</span>`:''}</div>
+ <button class="btn ${o?'g':''} sm" data-of="${o?esc(o.id):''}">${o?'Editar':'Registrar'}</button></div>
+ ${hist.length?`<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:10px">${hist.map(h=>`<button class="tag" data-of="${esc(h.id)}">${fd(h.fecha)} · ${money(h.valor)}</button>`).join('')}</div>`:''}
+ <p class="mut" style="margin:8px 0 0">Solo para que todo el comité la tenga presente: no se suma al saldo en caja.</p></div>`}
+function ofrForm(o){form(o.id?'Editar ofrenda':'Ofrenda del sábado',[['fecha','Sábado','date',1],['valor','Valor (COP)','number',1],['nota','Nota (opcional)']],{fecha:lastSat(),...o},v=>{const{id,...d}=o;return put('ofrendas',o.id||('of-'+v.fecha),{...d,...v,valor:+v.valor||0})},o.id&&(()=>del('ofrendas',o.id)))}
+function wireOfr(m){m.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>ofrForm(b.dataset.of?S.ofr.find(x=>x.id==b.dataset.of)||{}:{}))}
+
+/* ---------- INICIO ---------- */
+function vInicio(){const m=today().slice(0,7),mv=inM(m);const up=upcoming(14).slice(0,4);const al=alerts();const gc={};al.forEach(a=>gc[a.g]=(gc[a.g]||0)+1);
+ const pend=S.tar.filter(t=>!t.hecha).sort((a,b)=>(a.fecha||'9').localeCompare(b.fecha||'9')),hech=S.tar.filter(t=>t.hecha);
+ const list=(tF=='p'?pend:hech).slice(0,8);
+ return`${al.length?`<button class="card alrt" data-al><span class="bx">${ic('bell')}</span><span class="sp"><b>${al.length} alerta${al.length>1?'s':''}</b><span class="mut">${Object.entries(gc).map(([g,n])=>n+' '+g.toLowerCase()).join(' · ')}</span></span>${ic('r')}</button>`:''}
+ <div class="card hero"><div class="row"><div class="sp"><div class="mut">Saldo en caja</div><div class="big" style="margin-top:4px">${money(saldo())}</div></div>
+ <div style="display:grid;gap:6px"><button class="btn w sm pos" data-mv="Ingreso">+ Ingreso</button><button class="btn w sm neg" data-mv="Egreso">− Egreso</button></div></div>
+ <div class="kp"><div><span>Entró en ${MES[+m.slice(5)-1]}</span><b>${money(sum(mv,'Ingreso'))}</b></div><div><span>Salió</span><b>${money(sum(mv,'Egreso'))}</b></div><div><span>Tareas pendientes</span><b>${pend.length}</b></div></div></div>
+ ${ofrCard()}
+ <div class="card"><div class="hd"><span class="hi">${ic('cal')}</span><h3>Próximos 14 días</h3><button class="btn g sm" data-go="cal">${ic('cal')} Agenda</button></div>
+ ${up.length?up.map(x=>`<div class="li">${kico(x)}<div class="tx"><b>${esc(x.t)}</b><span class="mut">${wd(x.d)} ${fd(x.d)}${x.s?' · '+esc(x.s):''}</span></div></div>`).join(''):'<div class="empty">Nada agendado en estos días.</div>'}</div>
+ <div class="card"><div class="hd"><span class="hi">${ic('task')}</span><h3>Tareas</h3><div class="seg" style="flex:none"><button data-tf="p" aria-pressed="${tF=='p'}">Pendientes ${pend.length}</button><button data-tf="h" aria-pressed="${tF=='h'}">Hechas ${hech.length}</button></div><button class="ib" data-nt aria-label="Nueva tarea">${ic('plus')}</button></div>
+ ${list.length?list.map(t=>{const late=!t.hecha&&t.fecha&&t.fecha<today();return`<div class="li ${t.hecha?'done':''}"><button class="ck ${t.hecha?'on':''}" data-ck="${esc(t.id)}" aria-label="Marcar">${t.hecha?ic('chk'):''}</button><div class="tx" data-et="${esc(t.id)}"><b>${esc(t.titulo)}</b><span class="mut">${t.fecha?(late?'<span class="tag r">Vencida</span> ':'')+fd(t.fecha):'Sin fecha'}${t.resp?' · '+esc(t.resp):''}</span></div></div>`}).join(''):`<div class="empty">${tF=='p'?'¡Todo al día!':'Aún no hay tareas hechas.'}</div>`}
+ ${(tF=='p'?pend:hech).length>8?`<div class="mut" style="padding-top:6px">+${(tF=='p'?pend:hech).length-8} más</div>`:''}</div>`}
+function wInicio(m){wireOfr(m);m.querySelector('[data-al]')?.addEventListener('click',alertSheet);
+ m.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>movForm({tipo:b.dataset.mv}));
+ m.querySelector('[data-go]').onclick=()=>{tab='cal';nav();render(true)};
+ m.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{tF=b.dataset.tf;render(true)});
+ m.querySelector('[data-nt]').onclick=()=>tareaForm({});
+ m.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const t=S.tar.find(x=>x.id==b.dataset.ck);const{id,...d}=t;put('tareas',id,{...d,hecha:!t.hecha})});
+ m.querySelectorAll('[data-et]').forEach(b=>b.onclick=()=>tareaForm(S.tar.find(x=>x.id==b.dataset.et)))}
+function tareaForm(t){form(t.id?'Editar tarea':'Nueva tarea',[['titulo','Tarea','text',1],['fecha','Fecha límite','date'],['resp','Responsable'],['area','Área','sel',['General','Espiritual','Social','Finanzas','Aseo','Campamento']]],t,
+ o=>{const{id,...d}=t;return put('tareas',t.id||uid(),{...d,...o,hecha:!!t.hecha})},t.id&&(()=>del('tareas',t.id)))}
+
+/* ---------- FINANZAS ---------- */
+const CAT={Ingreso:['Ofrenda','Donación','Actividad / evento','Voto mensual','Venta','Otro'],Egreso:['Alimentos','Materiales','Decoración','Transporte','Publicidad','Ayuda social','Evento','Otro']};
+function movForm(m){const t=m.tipo;form(m.id?'Editar '+t.toLowerCase():(t=='Ingreso'?'Nuevo ingreso':'Nuevo egreso'),
+ [['valor','Valor (COP)','number',1],['fecha','Fecha','date',1],['concepto',t=='Ingreso'?'Concepto':'Descripción','text',1],['tercero',t=='Ingreso'?'Aportante o evento':'Tercero / proveedor'],['cat','Categoría','sel',CAT[t]]],
+ {fecha:today(),...m},o=>{const{id,...d}=m;return put('mov',m.id||uid(),{...d,...o,tipo:t,valor:+o.valor||0})},m.id&&(()=>del('mov',m.id)))}
+function vFin(){const mv=inM(finM).sort((a,b)=>b.fecha.localeCompare(a.fecha)),i=sum(mv,'Ingreso'),e=sum(mv,'Egreso');
+ const ms=[...Array(6)].map((_,k)=>addM(finM,k-5)).map(m=>({m,i:sum(inM(m),'Ingreso'),e:sum(inM(m),'Egreso')}));const mx=Math.max(1,...ms.map(x=>Math.max(x.i,x.e)));
+ const cats={};mv.forEach(x=>{const k=x.tipo+'|'+(x.cat||'Otro');cats[k]=(cats[k]||0)+(+x.valor||0)});
+ return`<div class="card"><div class="mth"><button class="ib" data-m="-1" aria-label="Mes anterior">${ic('l')}</button><h3>${mName(finM)}</h3><button class="ib" data-m="1" aria-label="Mes siguiente">${ic('r')}</button></div>
+ <div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px"><div class="mini"><span class="mut">Ingresos</span><b style="color:var(--in)">${money(i)}</b></div><div class="mini"><span class="mut">Egresos</span><b style="color:var(--out)">${money(e)}</b></div><div class="mini"><span class="mut">Resultado</span><b>${money(i-e)}</b></div></div>
+ <div class="row" style="margin-top:10px"><div class="bars sp">${ms.map(x=>`<div class="bar ${x.m==finM?'cur':''}"><span>${MES[+x.m.slice(5)-1].slice(0,3)}</span><div class="b"><i style="width:${x.i/mx*100}%;background:var(--in)"></i><i style="width:${x.e/mx*100}%;background:var(--out)"></i></div></div>`).join('')}</div></div>
+ <div class="lg" style="margin-top:6px"><span><i style="background:var(--in)"></i>Ingresos</span><span><i style="background:var(--out)"></i>Egresos</span><span class="sp"></span><span>Saldo total <b style="color:var(--ink)">${money(saldo())}</b></span></div>
+ ${Object.keys(cats).length?`<div class="chips" style="margin-top:8px">${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const[t,c]=k.split('|');return`<span class="tag ${t=='Ingreso'?'gr':'r'}">${esc(c)} ${money(v)}</span>`}).join('')}</div>`:''}</div>
+ <div class="row"><button class="btn in sp" data-mv="Ingreso">+ Ingreso</button><button class="btn out sp" data-mv="Egreso">− Egreso</button></div>
+ <div class="seg"><button data-fs="mov" aria-pressed="${finSeg=='mov'}">Movimientos (${mv.length})</button><button data-fs="votos" aria-pressed="${finSeg=='votos'}">Votos mensuales</button><button data-fs="cfg" aria-pressed="${finSeg=='cfg'}">Ajustes</button></div>
+ <div class="card">${finSeg=='mov'?(mv.length?mv.map(x=>`<div class="li" data-em="${esc(x.id)}"><div class="tx"><b>${esc(x.concepto)}</b><span class="mut">${fd(x.fecha)}${x.tercero?' · '+esc(x.tercero):''} · ${esc(x.cat||'')}</span></div><span class="amt ${x.tipo=='Ingreso'?'in':'out'}">${x.tipo=='Ingreso'?'+':'−'}${money(x.valor)}</span></div>`).join(''):'<div class="empty">Sin movimientos este mes.</div>'):finSeg=='votos'?vVotos():vCfg()}</div>`}
+function vVotos(){const vs=[...S.votos].sort((a,b)=>(+b.monto||0)-(+a.monto||0));const tot=vs.reduce((s,v)=>s+(+v.monto||0),0);const pag=vs.filter(v=>S.mov.some(m=>m.id=='voto-'+v.id+'-'+finM));
+ return`<div class="hd"><h3>Votos de ${MES[+finM.slice(5)-1]}</h3><span class="mut">${money(pag.reduce((s,v)=>s+(+v.monto||0),0))} de ${money(tot)}</span><button class="ib" data-nv aria-label="Nuevo voto">${ic('plus')}</button></div>
+ <p class="mut" style="margin:0 0 4px">Marca quién ya dio su voto: se registra solo como ingreso.</p>
+ ${vs.map(v=>{const on=S.mov.some(m=>m.id=='voto-'+v.id+'-'+finM);return`<div class="li"><button class="ck ${on?'on':''}" data-pv="${esc(v.id)}" aria-label="Pagado">${on?ic('chk'):''}</button><div class="tx" data-ev="${esc(v.id)}"><b>${esc(v.nombre)}</b><span class="mut">${+v.monto?money(v.monto)+' al mes':'Monto por definir'}</span></div>${on?'<span class="tag gr">Pagado</span>':''}</div>`}).join('')}`}
+function vCfg(){return`<div class="hd"><h3>Color de la app</h3><span class="mut">solo en este celular</span></div>${temaPicker()}<div style="height:16px"></div><form class="f" id="cfgf">${field(['saldo_inicial','Saldo inicial en caja (antes de registrar movimientos)','number'],S.cfg.saldo_inicial)}${field(['lema','Tema general del año'],S.cfg.lema)}${field(['link','Link del formulario público'],S.cfg.link)}<button class="btn">Guardar ajustes</button></form>
+ <div class="hd" style="margin-top:18px"><h3>Comité</h3><span class="mut">${S.com.length} con acceso</span></div>
+ <p class="mut" style="margin:0 0 6px">Estos correos pueden entrar al panel privado. Cada persona crea su cuenta con ese correo.</p>
+ ${S.com.map(c=>`<div class="li"><span class="av">${esc(ini(c.email))}</span><div class="tx"><b>${esc(c.email)}</b></div>${c.email!=ME?`<button class="btn g sm" data-rc="${esc(c.email)}">Quitar</button>`:'<span class="tag">Tú</span>'}</div>`).join('')}
+ <form class="row" id="comf" style="margin-top:8px"><input class="srch" name="email" type="email" required placeholder="correo@ejemplo.com"><button class="btn">Agregar</button></form>
+ <button class="btn g" id="out" style="width:100%;margin-top:14px">Cerrar sesión</button>`}
+function wFin(m){
+ m.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{finM=addM(finM,+b.dataset.m);render(true)});
+ m.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>movForm({tipo:b.dataset.mv,fecha:finM==today().slice(0,7)?today():finM+'-01'}));
+ m.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{finSeg=b.dataset.fs;render(true);$('#main [data-fs]').closest('.seg').scrollIntoView({block:'start',behavior:'smooth'})});
+ m.querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>movForm(S.mov.find(x=>x.id==b.dataset.em)));
+ m.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const v=S.votos.find(x=>x.id==b.dataset.pv),id='voto-'+v.id+'-'+finM;
+  if(S.mov.some(x=>x.id==id))del('mov',id);else{if(!(+v.monto)){toast('Primero define el monto de '+v.nombre);return}put('mov',id,{tipo:'Ingreso',valor:+v.monto,fecha:finM==today().slice(0,7)?today():finM+'-01',concepto:'Voto mensual',tercero:v.nombre,cat:'Voto mensual'})}});
+ m.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>votoForm(S.votos.find(x=>x.id==b.dataset.ev)));
+ const nv=m.querySelector('[data-nv]');if(nv)nv.onclick=()=>votoForm({});
+ const co=m.querySelector('#comf');if(co){co.onsubmit=async e=>{e.preventDefault();const em=String(new FormData(co).get('email')).trim().toLowerCase();const{error}=await db.from('comite').insert({email:em});if(error)toast('No se pudo agregar');else{toast(em+' ya tiene acceso');load('comite')}};
+  m.querySelectorAll('[data-rc]').forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='¿Seguro?';return}await db.from('comite').delete().eq('email',b.dataset.rc);load('comite')});
+  m.querySelector('#out').onclick=async()=>{await db.auth.signOut();location.reload()}}
+ wireTema(m);
+ const cf=m.querySelector('#cfgf');if(cf)cf.onsubmit=async e=>{e.preventDefault();const o=readF(cf);if(await put('config','main',{...S.cfg,...o,saldo_inicial:+o.saldo_inicial||0}))toast('Ajustes guardados')}}
+function votoForm(v){form(v.id?'Editar voto':'Nuevo voto mensual',[['nombre','Nombre','text',1],['monto','Monto mensual (COP)','number']],v,o=>{const{id,...d}=v;return put('votos',v.id||uid(),{...d,...o,monto:+o.monto||0})},v.id&&(()=>del('votos',v.id)))}
+
+/* ---------- JÓVENES ---------- */
+const JF=[['nombre','Nombre completo','text',1],['cedula','Cédula o tarjeta de identidad'],['nacimiento','Fecha de nacimiento','date'],['telefono','Teléfono (WhatsApp)','tel'],['direccion','Dirección'],['eps','EPS'],['bautismo','¿Bautizado(a)?','yn'],['fbautismo','Fecha de bautismo','date'],['espiritu','¿Bautizado(a) con el Espíritu Santo?','yn'],['fespiritu','Fecha en que recibió el Espíritu Santo','date'],['servicio','¿Activo(a) en algún servicio?','yn'],['cual','¿En cuál servicio?']];
+function vJov(){const m=new Date().getMonth();const cm=S.jov.filter(j=>j.nacimiento&&pd(j.nacimiento).getMonth()==m).length;
+ return`<div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="card"><span class="mut">Registrados</span><b class="big" style="font-size:26px;display:block">${S.jov.length}</b></div><div class="card"><span class="mut">Bautizados</span><b class="big" style="font-size:26px;display:block">${S.jov.filter(j=>j.bautismo=='Sí').length}</b></div><div class="card"><span class="mut">Cumplen este mes</span><b class="big" style="font-size:26px;display:block;color:var(--acc)">${cm}</b></div></div>
+ <div class="row"><button class="btn sp" data-msg>${ic('msg')} WhatsApp / SMS</button><button class="ib" data-lnk aria-label="Link de registro" title="Link de registro">${ic('link')}</button><button class="ib" data-imp aria-label="Importar registro" title="Importar">${ic('imp')}</button><button class="ib" data-nj aria-label="Agregar joven">${ic('plus')}</button></div>
+ <input class="srch" id="q" placeholder="Buscar por nombre o teléfono" value="${esc(q)}">
+ <div class="card" id="jl"></div>`}
+function jovList(){const l=S.jov.filter(j=>!q||(j.nombre+' '+(j.telefono||'')).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>String(a.nombre).localeCompare(b.nombre));
+ $('#jl').innerHTML=l.length?l.map(j=>{const miss=JF.slice(0,6).filter(f=>!j[f[0]]).length;return`<div class="li" data-ej="${esc(j.id)}"><span class="av">${esc(ini(j.nombre))}</span><div class="tx"><b>${esc(j.nombre)}</b><span class="mut">${j.nacimiento?age(j.nacimiento)+' años · '+fd(j.nacimiento):'Sin fecha de nacimiento'}${j.telefono?' · '+esc(j.telefono):''}</span></div>
+ <span class="chips" style="gap:3px">${j.bautismo=='Sí'?'<span class="tag">Bautizado</span>':''}${j.espiritu=='Sí'?'<span class="tag gr">E. Santo</span>':''}${j.servicio=='Sí'?'<span class="tag">Sirve</span>':''}${miss?`<span class="tag r">Faltan ${miss}</span>`:''}</span></div>`}).join(''):`<div class="empty">${S.jov.length?'Nadie coincide con la búsqueda.':'Aún no hay jóvenes. Comparte el link de registro o agrégalos con +.'}</div>`;
+ $('#jl').querySelectorAll('[data-ej]').forEach(b=>b.onclick=()=>jovForm(S.jov.find(x=>x.id==b.dataset.ej)))}
+function wJov(m){jovList();
+ $('#q').oninput=e=>{q=e.target.value;jovList()};
+ m.querySelector('[data-nj]').onclick=()=>jovForm({});
+ m.querySelector('[data-msg]').onclick=()=>msgSheet();
+
+ m.querySelector('[data-lnk]').onclick=()=>{const l=S.cfg.link||'';const p=sheet('Link de registro',`<p class="mut">Comparte este link con los jóvenes. Al abrirlo solo ven el formulario; los datos llegan a esta lista y únicamente el comité los puede ver.</p><div class="card" style="word-break:break-all;margin:10px 0">${esc(l||'Aún no hay link: guárdalo en Finanzas › Ajustes.')}</div><div class="row"><button class="btn sp" data-c>Copiar link</button>${l.startsWith('https://')?`<a class="btn g sp" target="_blank" href="https://wa.me/?text=${encodeURIComponent('¡Hola! Regístrate en los jóvenes IPUC Carolina aquí: '+l)}">Enviar por WhatsApp</a>`:''}</div>`);p.querySelector('[data-c]').onclick=()=>navigator.clipboard.writeText(l).then(()=>toast('Link copiado'),()=>toast('Mantén presionado el link para copiarlo'))};
+ m.querySelector('[data-imp]').onclick=()=>{const p=sheet('Importar registro',`<p class="mut">Si un joven envió sus datos por WhatsApp desde el formulario, pega aquí el mensaje completo.</p><form class="f"><textarea name="t" placeholder="Pega el mensaje aquí"></textarea><button class="btn">Importar</button></form>`);
+  p.querySelector('form').onsubmit=async e=>{e.preventDefault();const t=new FormData(e.target).get('t');const mm=String(t).match(/IPUC>(\{[\s\S]*\})/);if(!mm){toast('No encontré los datos en ese mensaje');return}
+   try{const o=JSON.parse(mm[1]);const d={};JF.forEach(f=>d[f[0]]=String(o[f[0]]??'').slice(0,200));if(!d.nombre)throw 0;await put('jovenes',uid(),{...d,origen:'whatsapp',creado:today()});close();toast(d.nombre+' agregado(a)')}catch(x){toast('El mensaje no tiene un formato válido')}}}}
+function jovForm(j){const tel=phone(j.telefono);
+ const p=form(j.id?j.nombre:'Nuevo joven',JF,j,o=>{const{id,...d}=j;return put('jovenes',j.id||uid(),{...d,...o,creado:j.creado||today()})},j.id&&(()=>del('jovenes',j.id)),
+ j.id&&tel?`<div class="row"><a class="btn g sp" target="_blank" href="https://wa.me/${tel}">WhatsApp</a><a class="btn g sp" href="sms:+${tel}">SMS</a></div>`:'')}
+
+
+/* anuncios con notificación */
+const okUrl=u=>/^(https:|blob:|data:image\/)/.test(String(u||''));
+const mediaHtml=a=>!okUrl(a.media_url)?'':a.media_tipo=='video'?`<video class="media" src="${esc(a.media_url)}" controls playsinline preload="metadata"></video>`:`<img class="media" src="${esc(a.media_url)}" alt="" loading="lazy">`;
+async function shrink(f){if(!/^image\/(jpeg|png|webp)/.test(f.type))return f;try{const im=new Image();im.src=URL.createObjectURL(f);await im.decode();const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));if(k==1&&f.size<900000)return f;const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.85))}catch(e){return f}}
+
+const TIPOS=['Anuncio','Comunicado','Recordatorio','Evento'];
+const CANALES=[['notificacion','Notificación'],['ventana','Ventana emergente'],['whatsapp','WhatsApp'],['sms','SMS']];
+const PLANT={'Cumpleaños':['¡Feliz cumpleaños!','¡Feliz cumpleaños, {nombre}! 🎉 Los jóvenes de la IPUC Carolina damos gracias a Dios por tu vida. ¡Dios no ha terminado contigo!'],'Culto':['Te esperamos en el culto','Hola {nombre}, te esperamos este sábado en el culto de jóvenes. ¡No faltes!'],'Ayuno':['Ayuno juvenil','Hola {nombre}, te recordamos nuestro ayuno mensual de jóvenes. ¡Unámonos en oración!'],'Altar':['Altar juvenil','Hola {nombre}, este viernes tenemos Altar Juvenil. ¡Te esperamos!']};
+/* conectados */
+const online=p=>p.visto&&Date.now()-new Date(p.visto).getTime()<3*60*1000;
+function presCard(compact){const P=S.pres,on=P.filter(online),app=P.filter(p=>p.modo=='app').length,web=P.length-app,push=P.filter(p=>p.push).length;
+ return`<div class="card"><div class="hd"><span class="hi">${ic('jov')}</span><h3>Jóvenes conectados</h3><span class="tag gr">● ${on.length} en línea</span></div>
+ <div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="mini ic">${ic('phone')}<div><span class="mut">Con la app</span><b>${app}</b></div></div><div class="mini ic">${ic('lap')}<div><span class="mut">Desde la web</span><b>${web}</b></div></div><div class="mini ic">${ic('bell')}<div><span class="mut">Con avisos</span><b>${push}</b></div></div></div>
+ ${on.length?`<div class="chips" style="margin-top:8px">${on.slice(0,8).map(p=>`<span class="tag au">${esc(String(p.nombre||'Joven').split(' ')[0])} · ${p.modo=='app'?'app':'web'}</span>`).join('')}${on.length>8?`<span class="tag">+${on.length-8}</span>`:''}</div>`:'<p class="mut" style="margin:8px 0 0">Nadie conectado en este momento.</p>'}
+ <div class="row" style="margin-top:12px"><button class="btn sp" data-inst>${ic('dn')} Invitar a instalar</button>${compact?`<button class="btn g" data-goan>${ic('meg')} Anuncios</button>`:''}</div></div>`}
+async function invitarInstalar(){const id=uid();
+ if(!await put('anuncios',id,{tipo:'Instalar app',titulo:'Instala la app de los jóvenes',cuerpo:'Tenla en tu pantalla de inicio y recibe los anuncios al instante.',fecha:today(),enviado:false,ventana:true,canales:'notificacion,ventana'}))return;
+ let r;try{r=await db.functions.invoke('anuncios',{body:{id}})}catch(x){r={error:x}}
+ toast('Listo: les aparecerá una ventana para instalar la app'+(r.error?'':' y llegó aviso a '+(r.data?.enviados??0)+' celulares'))}
+function wirePres(m){m.querySelectorAll('[data-inst]').forEach(b=>b.onclick=()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='¿Enviar la invitación?';return}b.disabled=true;invitarInstalar()});m.querySelector('[data-goan]')?.addEventListener('click',()=>{tab='anun';nav();render(true)})}
+/* pestaña anuncios */
+function vAnun(){const l=[...S.anun].sort((a,b)=>String(b.creado||b.fecha).localeCompare(String(a.creado||a.fecha)));
+ return`${presCard(false)}
+ <div class="grid2" style="grid-template-columns:repeat(2,minmax(0,1fr))">${CANALES.map(([k,n])=>`<button class="card" data-new="${k}" style="text-align:left"><b style="font:600 15px var(--h);display:block">${n}</b><span class="mut">${{notificacion:'Llega al celular y queda en su muro',ventana:'Aparece al abrir la app',whatsapp:'Uno por uno, ya escrito',sms:'Mensaje de texto, uno por uno'}[k]}</span></button>`).join('')}</div>
+ <button class="btn" data-new="" style="min-height:48px">Nuevo anuncio</button>
+ <div class="card"><div class="hd"><h3>Publicados</h3><span class="mut">${l.length}</span></div>
+ ${l.map(a=>`<div class="li">${okUrl(a.media_url)?(a.media_tipo=='video'?'<span class="av">▶</span>':`<img src="${esc(a.media_url)}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none">`):''}<div class="tx"><span class="tag">${esc(a.tipo)}</span>${a.ventana?' <span class="tag r">Ventana</span>':''} <b style="display:inline">${esc(a.titulo)}</b><span class="mut" style="display:block">${fd(a.fecha)}${a.cuerpo?' · '+esc(String(a.cuerpo).slice(0,60)):''}</span></div><button class="btn g sm" data-da="${esc(a.id)}">Borrar</button></div>`).join('')||'<div class="empty">Aún no hay anuncios.</div>'}</div>`}
+function wAnun(m){wirePres(m);m.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>composer(b.dataset.new?[b.dataset.new]:['notificacion']));
+ m.querySelectorAll('[data-da]').forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='¿Seguro?';return}const a=S.anun.find(x=>x.id==b.dataset.da);if(a&&a.media_path)await db.storage.from('anuncios').remove([a.media_path]);await del('anuncios',b.dataset.da)})}
+const msgSheet=()=>composer(['whatsapp']);
+function composer(pre){const ch=new Set(pre),mes=new Date().getMonth();let mode='todos',sel=new Set();
+ const p=sheet('Nuevo anuncio',`<form class="f"><label>Enviar por<div class="chips">${CANALES.map(([k,n])=>`<button type="button" data-ch="${k}" aria-pressed="${ch.has(k)}">${n}</button>`).join('')}</div></label>
+ <div id="para" class="f"><label>Para (WhatsApp y SMS)<div class="seg"><button type="button" data-md="todos" aria-pressed="true">Todos</button><button type="button" data-md="cumple" aria-pressed="false">Cumplen este mes</button><button type="button" data-md="elegir" aria-pressed="false">Elegir</button></div></label><div id="pick" class="card hide" style="max-height:180px;overflow-y:auto;padding:4px 12px"></div></div>
+ <label>Plantilla<div class="chips">${Object.keys(PLANT).map(k=>`<button type="button" data-tp="${k}">${k}</button>`).join('')}</div></label>
+ ${field(['tipo','Tipo','sel',TIPOS],'Anuncio')}${field(['titulo','Título','text',1])}
+ <label>Mensaje <span style="font-weight:400">— {nombre} se cambia por el nombre en WhatsApp y SMS</span><textarea name="cuerpo"></textarea></label>
+ <label id="mlab">Imagen o video (opcional)<input type="file" name="media" accept="image/*,video/*"></label><div id="mpv"></div>
+ <p class="mut" id="info" style="margin:0"></p><button class="btn" style="min-height:48px">Enviar</button></form><div id="out"></div>`);
+ const fm=p.querySelector('form'),fi=fm.querySelector('[name=media]');
+ const sync=()=>{p.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-pressed',ch.has(b.dataset.ch)));const ws=ch.has('whatsapp')||ch.has('sms'),pv=ch.has('notificacion')||ch.has('ventana');
+  p.querySelector('#para').classList.toggle('hide',!ws);p.querySelector('#mlab').classList.toggle('hide',!pv);
+  p.querySelector('#info').textContent=[ch.has('notificacion')&&`Notificación a ${S.subs.length} celulares`,ch.has('ventana')&&'ventana al abrir la app',ws&&'luego tocas WhatsApp o SMS en cada joven'].filter(Boolean).join(' · ')||'Elige al menos un canal.'};sync();
+ p.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{ch.has(b.dataset.ch)?ch.delete(b.dataset.ch):ch.add(b.dataset.ch);sync()});
+ p.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{mode=b.dataset.md;p.querySelectorAll('[data-md]').forEach(x=>x.setAttribute('aria-pressed',x==b));const pk=p.querySelector('#pick');pk.classList.toggle('hide',mode!='elegir');
+  if(mode=='elegir'){pk.innerHTML=S.jov.map(j=>`<label class="li" style="font-weight:500;color:var(--ink);display:flex"><input type="checkbox" value="${esc(j.id)}" ${sel.has(j.id)?'checked':''} style="width:20px;height:20px"> ${esc(j.nombre)}</label>`).join('')||'<div class="empty">Sin jóvenes.</div>';pk.querySelectorAll('input').forEach(c=>c.onchange=()=>c.checked?sel.add(c.value):sel.delete(c.value))}});
+ p.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const[t,c]=PLANT[b.dataset.tp];fm.titulo.value=t;fm.cuerpo.value=c});
+ fi.onchange=()=>{const f=fi.files[0],pv=fm.querySelector('#mpv');if(!f){pv.innerHTML='';return}
+  if(f.type.startsWith('video/')&&f.size>50*1024*1024){toast('El video pesa más de 50 MB. Usa uno más corto.');fi.value='';pv.innerHTML='';return}
+  const u=URL.createObjectURL(f);pv.innerHTML=f.type.startsWith('video/')?`<video class="media" src="${u}" controls playsinline></video>`:`<img class="media" src="${u}" alt="">`};
+ fm.onsubmit=async e=>{e.preventDefault();if(!ch.size){toast('Elige al menos un canal');return}const b=fm.querySelector('.btn');b.disabled=true;const o=readF(fm),id=uid();delete o.media;const msgs=[];let md={};
+  if(ch.has('notificacion')||ch.has('ventana')){const f=fi.files[0];
+   if(f){b.textContent='Subiendo '+(f.type.startsWith('video/')?'video':'imagen')+'…';const blob=f.type.startsWith('video/')?f:await shrink(f);const ext=(blob.type.split('/')[1]||'bin').replace('quicktime','mov').replace(/[^a-z0-9]/g,'');const path=id+'.'+ext;
+    const up=await db.storage.from('anuncios').upload(path,blob,{contentType:blob.type,upsert:true});
+    if(up.error){toast('No se pudo subir el archivo: '+up.error.message);b.disabled=false;b.textContent='Enviar';return}
+    md={media_url:db.storage.from('anuncios').getPublicUrl(path).data.publicUrl,media_tipo:f.type.startsWith('video/')?'video':'imagen',media_path:path}}
+   b.textContent='Publicando…';const gen={...o,cuerpo:String(o.cuerpo||'').replaceAll('{nombre}','').replace(/\s+,/g,',').replace(/^\s*,\s*/,'').trim()};
+   if(!await put('anuncios',id,{...gen,...md,fecha:today(),enviado:false,ventana:ch.has('ventana'),canales:[...ch].join(',')})){b.disabled=false;b.textContent='Enviar';return}
+   msgs.push('publicado en el muro');if(ch.has('ventana'))msgs.push('ventana activa');
+   if(ch.has('notificacion')){let r;try{r=await db.functions.invoke('anuncios',{body:{id}})}catch(x){r={error:x}}msgs.push(r.error?'la notificación no salió':'notificación a '+(r.data?.enviados??0)+' celulares')}}
+  b.disabled=false;b.textContent='Enviar';if(msgs.length)toast('Listo: '+msgs.join(' · '));
+  if(ch.has('whatsapp')||ch.has('sms')){const l=mode=='todos'?S.jov:mode=='cumple'?S.jov.filter(j=>j.nacimiento&&pd(j.nacimiento).getMonth()==mes):S.jov.filter(j=>sel.has(j.id));const out=p.querySelector('#out');
+   if(!l.length){out.innerHTML='<div class="empty">No hay destinatarios.</div>';return}
+   const base=(o.titulo?'*'+o.titulo+'*\n':'')+(o.cuerpo||'')+(md.media_url?'\n'+md.media_url:'');
+   out.innerHTML=`<div class="hd" style="margin-top:14px"><h3>Enviar uno por uno</h3><span class="mut">${l.length}</span></div>`+l.map(j=>{const t=phone(j.telefono),m=base.replaceAll('{nombre}',String(j.nombre).split(' ')[0]),ms=m.replace(/\*/g,'');return`<div class="li"><span class="av">${esc(ini(j.nombre))}</span><div class="tx"><b>${esc(j.nombre)}</b><span class="mut">${t?esc(j.telefono):'Sin teléfono'}</span></div>${t?`${ch.has('whatsapp')?`<a class="btn sm in" target="_blank" href="https://wa.me/${t}?text=${encodeURIComponent(m)}" data-s>WhatsApp</a>`:''}${ch.has('sms')?`<a class="btn sm g" href="sms:+${t}?&body=${encodeURIComponent(ms)}" data-s>SMS</a>`:''}`:''}</div>`}).join('');
+   out.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>a.closest('.li').classList.add('sent')));out.scrollIntoView({behavior:'smooth'})}
+  else close()}}
+
+
+/* ---------- ESPIRITUAL ---------- */
+const EST=['Idea','Planeado','En marcha','Hecho'];
+function actRow(a){return`<div class="li" data-ea="${esc(a.id)}"><div class="tx"><b>${esc(a.titulo)}</b><span class="mut">${[a.rec||a.frec,a.detalle].filter(Boolean).map(esc).join(' · ')}</span></div><span class="tag ${a.estado=='Hecho'?'gr':a.estado=='Idea'?'r':''}">${esc(a.estado||'Idea')}</span></div>`}
+function actForm(a,area){form(a.id?'Editar actividad':'Nueva actividad',[['titulo','Actividad','text',1],['grupo','Grupo','sel',area=='Espiritual'?['Actividades','Recomendaciones para líderes','Campamento']:['Cumpleaños','Económico y social','Campamento','Aseo']],['detalle','Detalle','area'],['frec','Frecuencia (texto libre)'],['rec','Mostrar en el calendario','sel',['No','Cada semana','Cada 15 días']],['ancla','Primera fecha (si se repite)','date'],['estado','Estado','sel',EST]],{...a,rec:a.rec||'No'},
+ o=>{const{id,...d}=a;return put('acts',a.id||uid(),{...d,...o,rec:o.rec=='No'?'':o.rec,area})},a.id&&(()=>del('acts',a.id)))}
+function vEsp(){const c=[...S.cultos].sort((a,b)=>a.fecha.localeCompare(b.fecha)),t=[...S.temas].sort((a,b)=>a.mes.localeCompare(b.mes)),ac=S.acts.filter(a=>a.area=='Espiritual'&&a.grupo!='Recomendaciones para líderes'),li=S.acts.filter(a=>a.area=='Espiritual'&&a.grupo=='Recomendaciones para líderes');
+ return`<div class="card hero"><div class="mut">Tema general</div><h2 style="font-size:26px;margin-top:4px">${esc(S.cfg.lema||'Dios no ha terminado contigo')}</h2></div>
+ <div class="seg"><button data-es="cultos" aria-pressed="${espSeg=='cultos'}">Cultos</button><button data-es="acts" aria-pressed="${espSeg=='acts'}">Actividades</button><button data-es="lid" aria-pressed="${espSeg=='lid'}">Líderes</button><button data-es="temas" aria-pressed="${espSeg=='temas'}">Encargados</button></div>
+ <div class="card">${espSeg=='cultos'?`<div class="hd"><h3>Cultos programados</h3><button class="ib" data-nc aria-label="Nuevo culto">${ic('plus')}</button></div>${c.length?`<div class="tl">${c.map(x=>`<div class="it" data-ec="${esc(x.id)}"><span class="mut">${wd(x.fecha)} ${fd(x.fecha)}${x.tipo?' · '+esc(x.tipo):''}</span><b style="display:block;font:600 16px var(--h)">${esc(x.tema)}</b><span class="mut">${x.predicador?'Predica: '+esc(x.predicador):''}${x.dinamica?'<br>Dinámica: '+esc(x.dinamica):''}</span></div>`).join('')}</div>`:'<div class="empty">Sin cultos.</div>'}`
+ :espSeg=='acts'?`<div class="hd"><h3>Actividades espirituales</h3><button class="ib" data-na aria-label="Nueva actividad">${ic('plus')}</button></div>${ac.map(actRow).join('')||'<div class="empty">Sin actividades.</div>'}`
+ :espSeg=='lid'?`<div class="hd"><span class="hi">${ic('star')}</span><h3>Recomendaciones para líderes</h3><button class="ib" data-na data-g="Recomendaciones para líderes" aria-label="Nueva recomendación">${ic('plus')}</button></div><p class="mut" style="margin:0 0 4px">Para mejorar nuestro servicio como líderes.</p>${li.map(actRow).join('')||'<div class="empty">Sin recomendaciones.</div>'}`
+ :`<div class="hd"><h3>Encargados de cultos por mes</h3><button class="ib" data-nm aria-label="Nuevo mes">${ic('plus')}</button></div><div class="grid2">${t.map(x=>`<button class="mini" style="text-align:left" data-em2="${esc(x.id)}"><span class="mut" style="text-transform:capitalize">${MES[+x.mes.slice(5)-1]}</span><b>${esc(x.encargado)}</b>${x.tema?`<span class="mut">${esc(x.tema)}</span>`:''}</button>`).join('')}</div>`}</div>`}
+function wEsp(m){m.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{espSeg=b.dataset.es;render(true)});
+ const cf=x=>form(x.id?'Editar culto':'Nuevo culto',[['fecha','Fecha','date',1],['tema','Tema','text',1],['predicador','Predicador(a)'],['dinamica','Dinámica'],['tipo','Tipo de culto']],x,o=>{const{id,...d}=x;return put('cultos',x.id||uid(),{...d,...o})},x.id&&(()=>del('cultos',x.id)));
+ const tf=x=>form(x.id?'Editar mes':'Nuevo encargado',[['mes','Mes','month',1],['encargado','Encargado(a)','text',1],['tema','Tema (opcional)']],x,o=>{const{id,...d}=x;return put('temas',x.id||uid(),{...d,...o})},x.id&&(()=>del('temas',x.id)));
+ m.querySelector('[data-nc]')?.addEventListener('click',()=>cf({}));m.querySelectorAll('[data-ec]').forEach(b=>b.onclick=()=>cf(S.cultos.find(x=>x.id==b.dataset.ec)));
+ m.querySelector('[data-na]')?.addEventListener('click',e=>actForm({grupo:e.currentTarget.dataset.g||'Actividades'},'Espiritual'));m.querySelectorAll('[data-ea]').forEach(b=>b.onclick=()=>actForm(S.acts.find(x=>x.id==b.dataset.ea),'Espiritual'));
+ m.querySelector('[data-nm]')?.addEventListener('click',()=>tf({}));m.querySelectorAll('[data-em2]').forEach(b=>b.onclick=()=>tf(S.temas.find(x=>x.id==b.dataset.em2)))}
+
+/* ---------- SOCIAL ---------- */
+const SG=['Cumpleaños','Económico y social','Campamento','Aseo'];
+function vSoc(){const ac=S.acts.filter(a=>a.area=='Social'&&a.grupo==socSeg);let extra='';
+ if(socSeg=='Cumpleaños'){const n=new Date(),m=n.getMonth(),nx=(m+1)%12;const bd=S.jov.filter(j=>j.nacimiento&&[m,nx].includes(pd(j.nacimiento).getMonth())).sort((a,b)=>{const k=j=>((pd(j.nacimiento).getMonth()-m+12)%12)*40+pd(j.nacimiento).getDate();return k(a)-k(b)});
+  extra=`<div class="card"><div class="hd"><h3>Cumplen en ${MES[m]} y ${MES[nx]}</h3></div>${bd.length?bd.map(j=>`<div class="li"><span class="av" style="background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)">${pd(j.nacimiento).getDate()}</span><div class="tx"><b>${esc(j.nombre)}</b><span class="mut">${MES[pd(j.nacimiento).getMonth()]} · cumple ${age(j.nacimiento)+(pd(j.nacimiento).getMonth()==m&&pd(j.nacimiento).getDate()<n.getDate()?0:1)}</span></div>${phone(j.telefono)?`<a class="btn sm in" target="_blank" href="https://wa.me/${phone(j.telefono)}?text=${encodeURIComponent('¡Feliz cumpleaños, '+String(j.nombre).split(' ')[0]+'! 🎉 Los jóvenes de la IPUC Carolina damos gracias a Dios por tu vida.')}">Felicitar</a>`:''}</div>`).join(''):'<div class="empty">Cuando registres fechas de nacimiento aparecerán aquí.</div>'}</div>`}
+ return`<div class="chips">${SG.map(g=>`<button data-sg="${g}" aria-pressed="${g==socSeg}">${g}</button>`).join('')}</div>${extra}
+ <div class="card"><div class="hd"><h3>${esc(socSeg)}</h3><button class="ib" data-na aria-label="Nueva actividad">${ic('plus')}</button></div>${ac.map(actRow).join('')||'<div class="empty">Sin actividades en este grupo.</div>'}</div>`}
+function wSoc(m){m.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{socSeg=b.dataset.sg;render(true)});
+ m.querySelector('[data-na]').onclick=()=>actForm({grupo:socSeg},'Social');m.querySelectorAll('[data-ea]').forEach(b=>b.onclick=()=>actForm(S.acts.find(x=>x.id==b.dataset.ea),'Social'))}
+
+/* ---------- AGENDA ---------- */
+function vCal(){const f=pd(calM+'-01'),st=(f.getDay()+6)%7,d0=new Date(f);d0.setDate(1-st);const t=today();const cells=[];
+ for(let i=0;i<42;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);const s=ds(d);const it=itemsOn(s);cells.push(`<button data-d="${s}" class="${ym(s)!=calM?'o':''} ${s==t?'td':''}" aria-label="${fd(s)}, ${it.length} eventos">${d.getDate()}<span class="ds">${it.slice(0,4).map(x=>`<i style="background:${x.c}"></i>`).join('')}</span></button>`)}
+ const ev=[];for(let i=0;i<pd(addM(calM,1)+'-01').getDate()+31;i++){}
+ const mi=[];{const d=new Date(f);while(ym(ds(d))==calM){const s=ds(d);itemsOn(s).forEach(x=>mi.push({...x,d:s}));d.setDate(d.getDate()+1)}}
+ return`<div class="card"><div class="mth"><button class="ib" data-cm="-1" aria-label="Mes anterior">${ic('l')}</button><h3>${mName(calM)}</h3><button class="ib" data-cm="1" aria-label="Mes siguiente">${ic('r')}</button></div>
+ <div class="cal" style="margin-top:10px">${['L','M','M','J','V','S','D'].map(x=>`<span class="dn">${x}</span>`).join('')}${cells.join('')}</div>
+ <div class="lg" style="margin-top:8px;flex-wrap:wrap"><span><i style="background:var(--pri)"></i>Espiritual / cultos</span><span><i style="background:var(--acc)"></i>Social / cumpleaños</span><span><i style="background:var(--ok)"></i>Tareas y notas</span></div></div>
+ <div class="card"><div class="hd"><h3>En ${MES[f.getMonth()]}</h3><span class="mut">${mi.length}</span></div>${mi.slice(0,30).map(x=>`<div class="li">${kico(x)}<div class="tx"><b>${esc(x.t)}</b><span class="mut">${wd(x.d)} ${fd(x.d)}${x.s?' · '+esc(x.s):''}</span></div></div>`).join('')||'<div class="empty">Toca un día para anotar algo.</div>'}</div>`}
+function wCal(m){m.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{calM=addM(calM,+b.dataset.cm);render(true)});m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>day(b.dataset.d))}
+function day(d){const it=itemsOn(d);const p=sheet(wd(d)+' '+fd(d),`${it.map(x=>`<div class="li"><span class="dot" style="background:${x.c}"></span><div class="tx"><b>${esc(x.t)}</b><span class="mut">${esc(x.s)}</span></div>${x.a?`<button class="btn g sm" data-dn="${esc(x.a.id)}">Borrar</button>`:''}</div>`).join('')||'<div class="empty">Nada anotado este día.</div>'}
+ <form class="f" style="margin-top:12px">${field(['texto','Anotar','text',1])}${field(['tipo','Tipo','sel',['Nota','Espiritual','Social']])}<button class="btn">Agregar al ${fd(d)}</button></form>`);
+ p.querySelector('form').onsubmit=async e=>{e.preventDefault();const o=readF(e.target);if(await put('agenda',uid(),{...o,fecha:d})){day(d);render(true)}};
+ p.querySelectorAll('[data-dn]').forEach(b=>b.onclick=async()=>{await del('agenda',b.dataset.dn);day(d);render(true)})}
+
+
+/* ---------- ALERTAS Y ALARMAS ---------- */
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const plusD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+function seenAt(){let v=LS.get('ipuc-visto',null);if(!v){v=plusD(today(),-7);LS.set('ipuc-visto',v)}return v}
+function alerts(){const t=today(),m1=plusD(t,1),out=[],seen=seenAt();
+ for(let i=0;i<=7;i++){const d=plusD(t,i),md=d.slice(5);S.jov.filter(j=>j.nacimiento&&j.nacimiento.slice(5)==md).forEach(j=>out.push({g:'Cumpleaños',k:'cum'+j.id+d,c:'var(--acc)',t:i==0?'Hoy cumple '+j.nombre:i==1?'Mañana cumple '+j.nombre:j.nombre+' cumple el '+wd(d)+' '+fd(d),s:'Cumple '+(pd(d).getFullYear()-pd(j.nacimiento).getFullYear())+' años',j,hoy:i==0}))}
+ S.jov.filter(j=>String(j.created_at||j.creado||'')>seen&&j.origen=='link').forEach(j=>out.push({g:'Nuevos registros',k:'reg'+j.id,c:'var(--pri)',t:j.nombre+' se registró',s:j.telefono||'Revisa sus datos en Jóvenes',nj:j}));
+ S.tar.filter(x=>!x.hecha&&x.fecha&&x.fecha<=m1).sort((a,b)=>a.fecha.localeCompare(b.fecha)).forEach(x=>out.push({g:'Tareas',k:'tar'+x.id+t,c:x.fecha<t?'var(--out)':'var(--ok)',t:x.titulo,s:x.fecha<t?'Vencida desde el '+fd(x.fecha):x.fecha==t?'Vence hoy':'Vence mañana',tar:x}));
+ [t,m1].forEach((d,i)=>itemsOn(d).filter(x=>!/^(Tarea:|Cumpleaños)/.test(x.t)).forEach(x=>out.push({g:'Agenda',k:'age'+x.t+d,c:x.c,t:x.t,s:(i?'Mañana':'Hoy')+(x.s?' · '+x.s:'')})));
+ return out}
+function alertSheet(){const al=alerts(),gs=[...new Set(al.map(a=>a.g))];
+ const p=sheet('Alertas',`${gs.map(g=>`<div class="hd" style="margin-top:6px"><h3>${g}</h3></div>${al.filter(a=>a.g==g).map((a,i)=>`<div class="li">${kico({t:a.g=='Cumpleaños'?'Cumpleaños':a.g=='Tareas'?'Tarea:':a.g=='Nuevos registros'?'Nuevo':a.t})}<div class="tx"><b>${esc(a.t)}</b><span class="mut">${esc(a.s)}</span></div>${a.j&&phone(a.j.telefono)?`<a class="btn sm in" target="_blank" href="https://wa.me/${phone(a.j.telefono)}?text=${encodeURIComponent('¡Feliz cumpleaños, '+String(a.j.nombre).split(' ')[0]+'! 🎉 Los jóvenes de la IPUC Carolina damos gracias a Dios por tu vida.')}">Felicitar</a>`:''}${a.tar?`<button class="btn sm g" data-hc="${esc(a.tar.id)}">Hecha</button>`:''}${a.nj?`<button class="btn sm g" data-vj="${esc(a.nj.id)}">Ver</button>`:''}</div>`).join('')}`).join('')||'<div class="empty">Todo tranquilo: no hay alertas por ahora.</div>'}
+ <div class="card" style="margin-top:14px;background:var(--bg)"><div class="hd"><h3>Alarmas en el celular</h3></div>
+ <p class="mut" style="margin:0 0 10px"><b style="color:var(--ink)">Activar avisos</b>: te llegan al celular los cumpleaños del día y los anuncios. <b style="color:var(--ink)">Agregar al calendario</b>: alarmas de tareas, cultos y cumpleaños el día antes a las 9 a. m. y el mismo día a las 7 a. m.</p>
+ <div class="row" style="flex-wrap:wrap"><button class="btn sp" id="ics">Agregar al calendario</button><button class="btn g sp" id="ntf">${'Notification' in window&&Notification.permission=='granted'?'Avisos activados':'Activar avisos'}</button></div></div>`);
+ p.querySelectorAll('[data-hc]').forEach(b=>b.onclick=async()=>{const t=S.tar.find(x=>x.id==b.dataset.hc);const{id,...d}=t;await put('tareas',id,{...d,hecha:true});alertSheet()});
+ p.querySelectorAll('[data-vj]').forEach(b=>b.onclick=()=>jovForm(S.jov.find(x=>x.id==b.dataset.vj)));
+ p.querySelector('#ics').onclick=downloadICS;
+ p.querySelector('#ntf').onclick=async e=>{const box=e.currentTarget.parentElement;LS.set('ipuc-ntf',{});await activarPush(box,'comite');notify()};
+ LS.set('ipuc-visto',new Date().toISOString());setTimeout(()=>render(),0)}
+function notify(){if(!('Notification' in window)||Notification.permission!='granted')return;const sent=LS.get('ipuc-ntf',{});let n=0;
+ alerts().forEach(a=>{if(!sent[a.k]&&n<5){try{new Notification(a.t,{body:a.s,tag:a.k});sent[a.k]=1;n++}catch(e){}}});LS.set('ipuc-ntf',sent)}
+function downloadICS(){const t=today(),ev=[],st=s=>s.replace(/-/g,''),tx=v=>String(v||'').replace(/[\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+ const al='BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Recordatorio\r\nTRIGGER:-PT15H\r\nEND:VALARM\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Hoy\r\nTRIGGER:PT7H\r\nEND:VALARM\r\n';
+ const add=(id,d,sum,desc,rr)=>ev.push(`BEGIN:VEVENT\r\nUID:${id}@ipuc-carolina\r\nDTSTAMP:${st(t)}T000000Z\r\nDTSTART;VALUE=DATE:${st(d)}\r\nDTEND;VALUE=DATE:${st(plusD(d,1))}\r\nSUMMARY:${tx(sum)}\r\n${desc?'DESCRIPTION:'+tx(desc)+'\r\n':''}${rr||''}${al}END:VEVENT`);
+ for(let i=0;i<120;i++){const d=plusD(t,i);itemsOn(d).filter(x=>!/^Cumpleaños/.test(x.t)).forEach((x,k)=>add('e'+st(d)+k+x.t.length,d,x.t,x.s))}
+ S.jov.filter(j=>j.nacimiento).forEach(j=>{let d=t.slice(0,4)+j.nacimiento.slice(4);if(d<t)d=(+t.slice(0,4)+1)+j.nacimiento.slice(4);add('cum'+j.id,d,'Cumpleaños de '+j.nombre,'Jóvenes IPUC Carolina','RRULE:FREQ=YEARLY\r\n')});
+ const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//IPUC Carolina//Jovenes//ES\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Jóvenes IPUC Carolina\r\n'+ev.join('\r\n')+'\r\nEND:VCALENDAR';
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='jovenes-ipuc-carolina.ics';document.body.appendChild(a);a.click();a.remove();toast('Abre el archivo descargado para agregarlo a tu calendario')}catch(e){toast('No se pudo descargar en esta vista')}}
+
+/* ---------- REGISTRO PÚBLICO ---------- */
+const PUBLICO=/registro/i.test(location.pathname)||location.hash=='#registro';
+/* portal de los jóvenes: anuncios + notificaciones */
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function b64u(s){const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))}
+async function activarPush(box,rol='joven'){const msg=t=>{box.innerHTML=`<p class="mut" style="margin:0">${t}</p>`};
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)){
+  if(isIOS&&!standalone)return msg('<b style="color:var(--ink)">En iPhone:</b> toca el botón Compartir <b style="color:var(--ink)">⬆︎</b> › <b style="color:var(--ink)">Agregar a pantalla de inicio</b>. Abre la app desde ese ícono y toca de nuevo “Activar notificaciones”.');
+  return msg('Este navegador no permite notificaciones. Prueba con Chrome o Safari actualizados.')}
+ try{const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  if(await Notification.requestPermission()!='granted')return msg('No diste permiso. Puedes activarlo en los ajustes del navegador.');
+  const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CFG.vapid)});
+  const j=sub.toJSON();const{error}=await db.from('suscripciones').insert({endpoint:j.endpoint,claves:j.keys,joven_id:rol=='joven'?LS.get('ipuc-reg',{}).id||null:null,rol});
+  if(error&&error.code!='23505')throw error;LS.set('ipuc-push',1);msg('<b style="color:var(--in)">Notificaciones activadas.</b> Te llegarán los anuncios del comité.');ping()}
+ catch(e){msg('No se pudieron activar las notificaciones. Intenta de nuevo más tarde.')}}
+
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
+const devId=()=>{let d=LS.get('ipuc-dev',null);if(!d){d=uid()+uid();LS.set('ipuc-dev',d)}return d};
+function ping(){if(!db)return;const me=LS.get('ipuc-reg',{});db.rpc('ping',{p_dispositivo:devId(),p_joven:me.id||null,p_nombre:me.nombre||null,p_modo:standalone?'app':'web',p_push:!!(LS.get('ipuc-push',0)&&'Notification' in window&&Notification.permission=='granted')}).then(()=>{},()=>{})}
+function instalarHtml(){if(standalone)return'<p class="mut" style="margin:0"><b style="color:var(--in)">Ya tienes la app instalada.</b></p>';
+ if(bip)return'<button class="btn" data-bip style="width:100%">Instalar ahora</button>';
+ if(isIOS)return'<ol class="steps"><li><span>En Safari toca <b>Compartir</b> (el cuadro con la flecha hacia arriba).</span></li><li><span>Elige <b>Agregar a pantalla de inicio</b> y toca <b>Agregar</b>.</span></li><li><span>Abre la app desde el nuevo ícono.</span></li></ol>';
+ return'<ol class="steps"><li><span>Toca el menú <b>⋮</b> del navegador.</span></li><li><span>Elige <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</span></li><li><span>Abre la app desde el nuevo ícono.</span></li></ol>'}
+function wireBip(root){root.querySelector('[data-bip]')?.addEventListener('click',async()=>{if(!bip)return;bip.prompt();const r=await bip.userChoice;bip=null;if(r.outcome=='accepted'){toast('¡Listo! Abre la app desde tu pantalla de inicio');close()}})}
+function ventana(l){const vistos=LS.get('ipuc-vent',[]);const a=l.find(x=>x.ventana&&!vistos.includes(x.id));if(!a)return;
+ const ok=()=>{LS.set('ipuc-vent',[...vistos,a.id]);close()};
+ if(a.tipo=='Instalar app'&&standalone){LS.set('ipuc-vent',[...vistos,a.id]);return}
+ const p=sheet(a.tipo=='Instalar app'?'Instala la app':a.tipo,`<div style="height:6px;border-radius:3px;background:var(--grad);margin:-4px 0 14px"></div><h2 style="font-size:24px;line-height:1.15">${esc(a.titulo)}</h2>${a.cuerpo?`<p style="white-space:pre-line;font-size:16px;margin:8px 0 0">${esc(a.cuerpo)}</p>`:''}${mediaHtml(a)}
+  ${a.tipo=='Instalar app'?`<div class="card" style="margin-top:14px;background:var(--pri2);border:0">${instalarHtml()}</div>`:''}<button class="btn" data-ok style="width:100%;margin-top:16px;min-height:48px">${a.tipo=='Instalar app'?'Más tarde':'Entendido'}</button>`);
+ wireBip(p);p.querySelector('[data-ok]').onclick=ok;p.querySelector('[data-x]').onclick=ok}
+function cumpleDate(md){const t=today();let d=t.slice(0,4)+'-'+md;if(d<t)d=(+t.slice(0,4)+1)+'-'+md;return d}
+async function mural(gracias){$('#app').classList.add('hide');$('#reg').classList.remove('hide');$('#rt').textContent='';const c=$('#regc'),me=LS.get('ipuc-reg',{});
+ const on=LS.get('ipuc-push',0)&&'Notification' in window&&Notification.permission=='granted';
+ c.innerHTML=`${gracias?`<h2 style="font-size:24px">¡Gracias, ${esc(String(me.nombre||'').split(' ')[0])}!</h2><p class="mut" style="margin:4px 0 12px">Tu registro quedó guardado. ¡Dios no ha terminado contigo!</p>`:`<h2 style="font-size:22px">Hola${me.nombre?', '+esc(String(me.nombre).split(' ')[0]):''}</h2><p class="mut" style="margin:4px 0 12px">Aquí verás los anuncios y comunicados de los jóvenes.</p>`}
+ <div id="cumple"></div>
+ <div id="pbox" class="card" style="background:var(--pri2);box-shadow:none">${on?'<p class="mut" style="margin:0"><b style="color:var(--in)">Notificaciones activadas.</b></p>':`<div class="row" style="align-items:flex-start;gap:12px"><span class="ico" style="background:var(--pri);color:#fff;border-radius:12px">${ic('bell')}</span><div class="sp"><p style="margin:0 0 10px;font:700 15px var(--h);color:var(--pri)">Recibe los anuncios en tu celular</p><button class="btn" id="pon" style="width:100%">Activar notificaciones</button></div></div>`}</div>
+ ${standalone?'':`<div class="card" style="margin-top:12px;background:var(--bg);box-shadow:none"><div class="hd"><span class="hi">${ic('phone')}</span><h3>Instala la app</h3></div>${instalarHtml()}</div>`}
+ <div class="hd" style="margin-top:18px"><span class="hi">${ic('meg')}</span><h3>Anuncios</h3></div><div id="anl"><p class="mut">Cargando…</p></div>
+ <div class="card" style="margin-top:14px;background:var(--bg);box-shadow:none"><div class="hd"><h3>Elige el color de tu app</h3></div>${temaPicker()}</div>
+ ${me.datos?`<details class="card" style="margin-top:14px;background:var(--bg)"><summary style="font-weight:600;cursor:pointer;min-height:28px">Mi registro</summary>${JF.filter(f=>me.datos[f[0]]).map(f=>`<div class="li"><div class="tx"><span class="mut">${esc(f[1])}</span><b>${esc(f[2]=='date'?fd(me.datos[f[0]])+' '+String(me.datos[f[0]]).slice(0,4):me.datos[f[0]])}</b></div></div>`).join('')}<p class="mut" style="margin:8px 0 0">Si algo cambia, avísale al comité.</p></details>`:''}`;
+ wireTema(c);wireBip(c);ping();if(!mural.t){mural.t=setInterval(ping,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping()})}
+ c.querySelector('#pon')?.addEventListener('click',()=>activarPush(c.querySelector('#pbox')));
+ db.rpc('cumpleanos_proximos',{dias:14}).then(({data:cb})=>{const l=(cb||[]).map(x=>({...x,d:cumpleDate(x.dia)})).sort((a,b)=>a.d.localeCompare(b.d));if(!l.length)return;const t=today(),hoy=l.filter(x=>x.d==t),prox=l.filter(x=>x.d!=t).slice(0,6);
+  c.querySelector('#cumple').innerHTML=`<div class="card" style="margin-bottom:12px;background:var(--gold-soft);border-color:#EAD9AE;box-shadow:none"><div class="hd"><span class="hi" style="background:#fff;color:var(--gold-ink)">${ic('cake')}</span><h3>Cumpleaños</h3></div>
+  ${hoy.length?`<p style="margin:0 0 6px;font:700 17px var(--h);color:var(--pri)">¡Hoy cumple${hoy.length>1?'n':''} ${hoy.map(x=>esc(x.nombre)).join(' y ')}! 🎉</p><p class="mut" style="margin:0 0 8px">Escríbele${hoy.length>1?'s':''} y celébralo${hoy.length>1?'s':''} hoy.</p>`:''}
+  ${prox.length?`<span class="mut">Próximos</span><div class="chips" style="margin-top:6px">${prox.map(x=>`<span class="tag" style="background:#fff">${esc(x.nombre)} · ${x.d==plusD(t,1)?'mañana':wd(x.d)+' '+fd(x.d)}</span>`).join('')}</div>`:''}</div>`}).catch(()=>{});
+ const{data}=await db.from('anuncios').select('*').order('creado',{ascending:false}).limit(30);const all=data||[],l=all.filter(a=>a.tipo!='Instalar app');setTimeout(()=>ventana(all),400);
+ c.querySelector('#anl').innerHTML=l.length?l.map(a=>`<div class="li" style="align-items:flex-start;padding:14px 0"><div class="tx"><span class="tag">${esc(a.tipo)}</span> <span class="mut">${fd(a.fecha)}</span><b style="font:700 17px/1.25 var(--h);color:var(--pri);margin:6px 0 2px">${esc(a.titulo)}</b>${a.cuerpo?`<span style="white-space:pre-line;font-size:15px">${esc(a.cuerpo)}</span>`:''}${mediaHtml(a)}</div></div>`).join(''):'<div class="empty">Aún no hay anuncios. Cuando el comité publique algo, aparecerá aquí.</div>'}
+function showRegistro(){$('#app').classList.add('hide');$('#reg').classList.remove('hide');$('#rt').textContent='Únete a los jóvenes';const c=$('#regc');
+ const H={nombre:'¿Cómo te llamas?',cedula:'Tu número de cédula o tarjeta de identidad',nacimiento:'¿Cuándo naciste?',telefono:'Tu número de celular (WhatsApp)',direccion:'¿Dónde vives?',eps:'¿A qué EPS perteneces?',bautismo:'¿Estás bautizado(a)?',fbautismo:'¿Cuándo te bautizaste?',espiritu:'¿Has recibido el Espíritu Santo?',fespiritu:'¿Cuándo recibiste el Espíritu Santo?',servicio:'¿Estás activo(a) en algún servicio de la iglesia?',cual:'¿En qué servicio?'};
+ const PH={nombre:'Nombre y apellidos',cedula:'Ej: 1043123456',telefono:'Ej: 300 123 4567',direccion:'Barrio y dirección',eps:'Ej: Sura, Nueva EPS…',cual:'Ej: alabanza, ujieres, multimedia…'};
+ const o={};let k=0;
+ const DEP={cual:'servicio',fbautismo:'bautismo',fespiritu:'espiritu'};
+ const steps=()=>JF.filter(f=>!DEP[f[0]]||o[DEP[f[0]]]=='Sí');
+ const draw=()=>{const st=steps(),f=st[k],n=f[0],last=k==st.length-1;
+  c.innerHTML=`<div class="row mut" style="font-size:13px"><span>Paso ${k+1} de ${st.length}</span><span class="sp"></span>${k?'<button class="btn g sm" data-b>Atrás</button>':''}</div>
+  <div style="height:6px;border-radius:3px;background:var(--pri2);margin:8px 0 18px"><div style="height:100%;width:${(k+1)/st.length*100}%;background:var(--pri);border-radius:3px;transition:width .3s"></div></div>
+  <form class="f"><h2 style="font-size:24px;line-height:1.2">${H[n]}</h2>
+  ${f[2]=='yn'?`<div class="yn" style="flex-direction:column">${['Sí','No'].map(x=>`<button type="button" data-v="${x}" aria-pressed="${o[n]==x}" style="min-height:54px;font-size:17px">${x}</button>`).join('')}</div>`
+   :`<input name="v" type="${f[2]||'text'}" ${f[2]=='tel'?'inputmode="tel"':''} placeholder="${esc(PH[n]||'')}" value="${esc(o[n]||'')}" style="font-size:18px;padding:14px">`}
+  <p class="mut" id="er" style="margin:0;color:var(--out);min-height:20px"></p>
+  ${f[2]=='yn'?'':`<button class="btn" style="min-height:50px;font-size:16px">${last?'Enviar registro':'Siguiente'}</button>${n!='nombre'?`<button type="button" class="btn g" data-s>${f[2]=='date'&&n!='nacimiento'?'No recuerdo la fecha':'Omitir'}</button>`:''}`}
+  <p class="mut" style="margin:0;text-align:center">Tus datos solo los ve el comité de jóvenes.</p>${k==0?'<button type="button" class="btn g" data-ya>Ya me registré: ver anuncios</button>':''}</form>`;
+  const fm=c.querySelector('form'),inp=fm.querySelector('input');if(inp)setTimeout(()=>inp.focus(),50);
+  const next=()=>{if(k<steps().length-1){k++;draw()}else send()};
+  c.querySelector('[data-b]')?.addEventListener('click',()=>{k--;draw()});
+  c.querySelector('[data-ya]')?.addEventListener('click',()=>{LS.set('ipuc-reg',{});mural()});
+  fm.querySelector('[data-s]')?.addEventListener('click',()=>{o[n]='';next()});
+  fm.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{o[n]=b.dataset.v;for(const[a,b]of Object.entries(DEP))if(b==n&&o[n]!='Sí')o[a]='';next()});
+  fm.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();
+   if(n=='nombre'&&v.length<3){fm.querySelector('#er').textContent='Escribe tu nombre completo.';return}
+   if(n=='telefono'&&v&&v.replace(/\D/g,'').length<7){fm.querySelector('#er').textContent='Revisa el número.';return}
+   o[n]=v;next()}};
+ const send=async()=>{c.innerHTML='<p class="mut">Enviando…</p>';const d={};JF.forEach(f=>d[f[0]]=o[f[0]]||'');
+  d.id=uid();const{error}=db?await db.from('jovenes').insert({...d,origen:'link',creado:today()}):{error:1};
+  if(!error){LS.set('ipuc-reg',{id:d.id,nombre:d.nombre,datos:d});return mural(true)}
+  const txt='Registro jóvenes IPUC Carolina\n'+JF.map(f=>f[1]+': '+(d[f[0]]||'—')).join('\n')+'\n\nIPUC>'+JSON.stringify(d);
+  c.innerHTML=`<h2 style="font-size:22px">Casi listo</h2><p class="mut">No pudimos guardar tu registro. Envía tus datos al comité por WhatsApp con este botón:</p><a class="btn" style="width:100%;margin-top:8px" target="_blank" href="https://wa.me/?text=${encodeURIComponent(txt)}">Enviar por WhatsApp</a>`};
+ draw()}
+
+/* ---------- LOGIN DEL COMITÉ ---------- */
+let ME='';
+function showLogin(msg){$('#app').classList.add('hide');$('#reg').classList.remove('hide');$('#rt').textContent='Panel del comité';let modo='in';const c=$('#regc');
+ const draw=()=>{c.innerHTML=`<div class="seg" style="margin-bottom:12px"><button data-mo="in" aria-pressed="${modo=='in'}">Entrar</button><button data-mo="up" aria-pressed="${modo=='up'}">Crear cuenta</button></div>
+ ${msg?`<p class="mut" style="color:var(--out)">${esc(msg)}</p>`:''}<form class="f">${field(['email','Correo','email',1])}${field(['pw','Contraseña (mínimo 6)','password',1])}<button class="btn">${modo=='in'?'Entrar':'Crear cuenta'}</button></form>
+ <p class="mut" style="margin:12px 0 0">¿Eres joven y quieres registrarte? <a href="registro.html">Ve al formulario</a>.</p>`;
+  c.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{modo=b.dataset.mo;msg='';draw()});
+  c.querySelector('form').onsubmit=async e=>{e.preventDefault();const o=readF(e.target);const b=e.target.querySelector('.btn');b.disabled=true;
+   const r=modo=='in'?await db.auth.signInWithPassword({email:o.email,password:o.pw}):await db.auth.signUp({email:o.email,password:o.pw,options:{emailRedirectTo:location.href.split('#')[0]}});
+   if(r.error){msg=r.error.message=='Invalid login credentials'?'Correo o contraseña incorrectos.':r.error.message;draw();return}
+   if(modo=='up'&&!r.data.session){msg='';c.innerHTML='<h2 style="font-size:22px">Revisa tu correo</h2><p class="mut">Te enviamos un enlace para confirmar la cuenta. Después vuelve aquí y entra.</p>';return}
+   start()}};draw()}
+
+/* ---------- arranque ---------- */
+let subs=false;
+async function start(){
+ if(!window.supabase||CFG.url.includes('TU_')){$('#reg').classList.remove('hide');$('#regc').innerHTML='<p>Falta configurar Supabase (CFG en el código).</p>';return}
+ db=db||supabase.createClient(CFG.url,CFG.key);
+ if(PUBLICO)return LS.get('ipuc-reg',null)?mural():showRegistro();
+ const{data:{session}}=await db.auth.getSession();if(!session)return showLogin();
+ ME=String(session.user.email||'').toLowerCase();
+ const{data:ok}=await db.rpc('entrar_comite');
+ if(!ok)return showLogin('Tu correo ('+ME+') aún no está en el comité. Pide a un miembro que lo agregue en Finanzas › Ajustes.');
+ $('#reg').classList.add('hide');$('#app').classList.remove('hide');
+ try{const t=localStorage.getItem('ipuc-tab');if(t&&TABS.some(x=>x[0]==t))tab=t}catch(e){}
+ nav();render(true);await Promise.all(Object.keys(COL).map(load));render(true);
+ $('#bell').onclick=alertSheet;setInterval(()=>{if(['inicio','anun'].includes(tab)&&$('#sh').classList.contains('hide'))render()},60000);notify();setInterval(notify,30*60*1000);
+ if(!subs){subs=true;db.channel('ipuc').on('postgres_changes',{event:'*',schema:'public'},p=>load(p.table)).subscribe()}}
+start();
+
+}
+</script>
+</body>
+</html>
