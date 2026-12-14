@@ -237,6 +237,30 @@ ol.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
 .reg #rt:empty{display:none}
 .reg>.in>.card{box-shadow:var(--sh-3);padding:18px}
 .reg h2{color:var(--pri)}
+
+/* informe */
+#rep{position:fixed;inset:0;z-index:25;background:var(--bg);overflow-y:auto}
+.rp-top{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--sh-1)}
+.rp{max-width:900px;margin:16px auto 40px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 30px;box-shadow:var(--sh-2);color:var(--text)}
+.rp-h{display:flex;gap:18px;align-items:center;padding-bottom:16px;border-bottom:2px solid var(--gold);margin-bottom:8px}
+.rp-h img{height:74px;border-radius:12px}
+.rp-h h1{font-size:24px;color:var(--navy);margin:2px 0}.rp-h p{margin:0;color:var(--mut);font-size:13px}.rp-h p b{color:var(--text)}
+.rp section{padding:16px 0 6px;border-bottom:1px solid var(--line);break-inside:avoid-page}
+.rp h2{font-size:17px;color:var(--navy);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rp h2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:13px;flex:none}
+.rp h3{font-size:14px;color:var(--mid);margin:14px 0 6px}
+.rp .ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rp .k{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#FBFCFE}.rp .k span{display:block;font-size:11.5px;color:var(--mut)}.rp .k b{font:700 16px var(--h);color:var(--navy)}
+.rp .two-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.rp table{width:100%;border-collapse:collapse;font-size:13px}
+.rp th{text-align:left;font-weight:600;color:#fff;background:var(--navy);padding:7px 9px;white-space:nowrap}
+.rp th:first-child{border-radius:8px 0 0 0}.rp th:last-child{border-radius:0 8px 0 0}
+.rp td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}.rp tr:nth-child(even) td{background:#F7F9FC}
+.rp td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rp .firmas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:46px;font-size:12px;color:var(--mut);text-align:center}
+.rp .firmas span{display:block;border-top:1px solid var(--text);margin-bottom:6px}
+@media(max-width:640px){.rp{padding:18px 14px;margin:10px 8px 30px}.rp .ks{grid-template-columns:repeat(2,minmax(0,1fr))!important}.rp .two-c{grid-template-columns:1fr}.rp-h img{height:54px}.rp-h h1{font-size:19px}.rp .firmas{grid-template-columns:1fr;gap:30px}}
+@media print{@page{margin:14mm}body{background:#fff}body>*:not(#rep){display:none!important}#rep{position:static;overflow:visible;background:#fff}.noprint{display:none!important}.rp{border:0;box-shadow:none;margin:0;max-width:none;padding:0}.rp .ks{grid-template-columns:repeat(4,1fr)!important}.rp .two-c{grid-template-columns:1fr 1fr!important}.rp .firmas{grid-template-columns:repeat(3,1fr)!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}}
 </style>
 </head>
 <body>
@@ -299,7 +323,7 @@ const I={
  cal:'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4',
  meg:'M3 10v4a1 1 0 0 0 1 1h2l6 4V5L6 9H4a1 1 0 0 0-1 1z M16 9a3 3 0 0 1 0 6 M19 6a7 7 0 0 1 0 12',
  bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z M10 21a2 2 0 0 0 4 0', phone:'M7 3h10v18H7z M11 18h2', lap:'M5 5h14v10H5z M2 19h20', cake:'M4 21h16 M5 21v-7h14v7 M5 16c2 1.5 4 1.5 7 0c3 1.5 5 1.5 7 0 M12 14v-3 M12 8a1.2 1.2 0 0 1-1-1.6L12 4l1 2.4A1.2 1.2 0 0 1 12 8',
- book:'M2 6c3-1.5 6.5-1.5 10 1c3.5-2.5 7-2.5 10-1v13c-3-1.5-6.5-1.5-10 1c-3.5-2.5-7-2.5-10-1z M12 7v13', dn:'M12 4v12 M7 11l5 5 5-5 M5 20h14', upa:'M12 20V8 M7 13l5-5 5 5 M5 4h14', task:'M4 4h16v16H4z M8 12l3 3 5-6', gift:'M4 11h16v9H4z M3 7h18v4H3z M12 7v13 M12 7c-2-4-6-3-5 0 M12 7c2-4 6-3 5 0', star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', heart:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+ book:'M2 6c3-1.5 6.5-1.5 10 1c3.5-2.5 7-2.5 10-1v13c-3-1.5-6.5-1.5-10 1c-3.5-2.5-7-2.5-10-1z M12 7v13', dn:'M12 4v12 M7 11l5 5 5-5 M5 20h14', upa:'M12 20V8 M7 13l5-5 5 5 M5 4h14', task:'M4 4h16v16H4z M8 12l3 3 5-6', doc:'M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h7', gift:'M4 11h16v9H4z M3 7h18v4H3z M12 7v13 M12 7c-2-4-6-3-5 0 M12 7c2-4 6-3 5 0', star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', heart:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
  plus:'M12 5v14 M5 12h14', chk:'M5 12l5 5 9-10', l:'M15 6l-6 6 6 6', r:'M9 6l6 6-6 6', x:'M6 6l12 12 M18 6L6 18',
  msg:'M4 5h16v11H8l-4 4z', link:'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1', imp:'M12 4v11 M7 10l5 5 5-5 M5 20h14'
 };
@@ -313,7 +337,7 @@ let jf='todos',db=null,user=null,tab='inicio',finM=today().slice(0,7),calM=finM,
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2600)};
 const K2C=Object.fromEntries(Object.entries(COL).map(([c,k])=>[k,c]));
 async function load(c){const k=COL[c];if(!k)return;const{data,error}=await db.from(c).select('*');if(error)return;if(k=='cfgA')S.cfg=data.find(x=>x.id=='main')||{};else S[k]=data;if($('#sh').classList.contains('hide'))render()}
-async function put(col,id,data){const{error}=await db.from(col).upsert({...data,id});if(error){toast('No se pudo guardar: '+error.message);return false}await load(col);return true}
+async function put(col,id,data){let{error}=await db.from(col).upsert({...data,id});const mc=error&&String(error.message).match(/Could not find the '(\w+)' column/);if(mc){const d={...data};delete d[mc[1]];({error}=await db.from(col).upsert({...d,id}))}if(error){toast('No se pudo guardar: '+error.message);return false}await load(col);return true}
 async function del(col,id){const{error}=await db.from(col).delete().eq('id',id);if(error)toast('No se pudo borrar');else await load(col)}
 
 
@@ -379,6 +403,55 @@ function ofrCard(){const sat=lastSat(),o=S.ofr.find(x=>x.fecha==sat),hist=[...S.
 function ofrForm(o){form(o.id?'Editar ofrenda':'Ofrenda del sábado',[['fecha','Sábado','date',1],['valor','Valor (COP)','number',1],['nota','Nota (opcional)']],{fecha:lastSat(),...o},v=>{const{id,...d}=o;return put('ofrendas',o.id||('of-'+v.fecha),{...d,...v,valor:+v.valor||0})},o.id&&(()=>del('ofrendas',o.id)))}
 function wireOfr(m){m.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>ofrForm(b.dataset.of?S.ofr.find(x=>x.id==b.dataset.of)||{}:{}))}
 
+/* ---------- INFORME PARA LA JUNTA LOCAL ---------- */
+const enR=(f,a,b)=>!!f&&f>=a&&f<=b;
+function informeSheet(){const y=today().slice(0,4),t=today(),m0=t.slice(0,7)+'-01';
+ const P={'Este mes':[m0,t],'Mes anterior':[addM(t.slice(0,7),-1)+'-01',plusD(m0,-1)],'Últimos 3 meses':[addM(t.slice(0,7),-2)+'-01',t],'Este año':[y+'-01-01',t],'Año 2027':['2027-01-01','2027-12-31']};
+ const p=sheet('Informe para la junta',`<p class="mut" style="margin:0 0 12px">Elige el periodo. El informe reúne finanzas, ofrendas, votos, vida espiritual, jóvenes, tareas y actividades, listo para imprimir o guardar en PDF.</p>
+ <div class="chips" style="margin-bottom:12px">${Object.keys(P).map(k=>`<button type="button" data-pp="${k}">${k}</button>`).join('')}</div>
+ <form class="f"><div class="two">${field(['desde','Desde','date',1],y+'-01-01')}${field(['hasta','Hasta','date',1],t)}</div><button class="btn" style="min-height:48px">Ver informe</button></form>`);
+ p.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{const[a,z]=P[b.dataset.pp];p.querySelector('[name=desde]').value=a;p.querySelector('[name=hasta]').value=z;p.querySelectorAll('[data-pp]').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+ p.querySelector('form').onsubmit=e=>{e.preventDefault();const o=readF(e.target);if(o.desde>o.hasta){toast('La fecha “desde” debe ser antes de “hasta”');return}close();informe(o.desde,o.hasta)}}
+function informe(a,b){
+ const mv=S.mov.filter(x=>enR(x.fecha,a,b)).sort((x,y)=>x.fecha.localeCompare(y.fecha)),ing=sum(mv,'Ingreso'),egr=sum(mv,'Egreso');
+ const ini0=(+S.cfg.saldo_inicial||0)+sum(S.mov.filter(x=>x.fecha<a),'Ingreso')-sum(S.mov.filter(x=>x.fecha<a),'Egreso'),fin0=ini0+ing-egr;
+ const cats=t=>{const o={};mv.filter(x=>x.tipo==t).forEach(x=>{const k=x.cat||'Otro';o[k]=(o[k]||0)+(+x.valor||0)});return Object.entries(o).sort((x,y)=>y[1]-x[1])};
+ const of=S.ofr.filter(x=>enR(x.fecha,a,b)).sort((x,y)=>x.fecha.localeCompare(y.fecha)),ofT=of.reduce((s,x)=>s+(+x.valor||0),0);
+ const vp=S.votos.map(v=>{const pg=S.mov.filter(m=>m.id&&m.id.startsWith('voto-'+v.id+'-')&&enR(m.fecha,a,b));return{...v,n:pg.length,tot:pg.reduce((s,m)=>s+(+m.valor||0),0)}}).sort((x,y)=>y.tot-x.tot);
+ const es=S.jov.filter(j=>enR(j.fespiritu,a,b)).sort((x,y)=>x.fespiritu.localeCompare(y.fespiritu)),bau=S.jov.filter(j=>enR(j.fbautismo,a,b)).sort((x,y)=>x.fbautismo.localeCompare(y.fbautismo));
+ const nuevos=S.jov.filter(j=>enR(String(j.created_at||'').slice(0,10)||j.creado,a,b)||(!j.created_at&&enR(j.creado,a,b)));
+ const hech=S.tar.filter(x=>x.hecha&&(enR(x.hecha_el,a,b)||(!x.hecha_el&&(!x.fecha||enR(x.fecha,a,b))))),pend=S.tar.filter(x=>!x.hecha).sort((x,y)=>(x.fecha||'9').localeCompare(y.fecha||'9'));
+ const cul=S.cultos.filter(x=>enR(x.fecha,a,b)).sort((x,y)=>x.fecha.localeCompare(y.fecha)),age=S.age.filter(x=>enR(x.fecha,a,b)).sort((x,y)=>x.fecha.localeCompare(y.fecha)),an=S.anun.filter(x=>enR(x.fecha,a,b));
+ const fl=s=>{const d=pd(s);return d.getDate()+' de '+MES[d.getMonth()]+' de '+d.getFullYear()};
+ const T=(h,rows,empty)=>rows.length?`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${typeof c=='number'||/^\$|^[−+]\$/.test(String(c))?' class="n"':''}>${typeof c=='number'?c:c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<p class="mut">${empty}</p>`;
+ const K=(l,v,c='')=>`<div class="k"><span>${l}</span><b style="${c}">${v}</b></div>`;
+ const sec=(n,t,h)=>`<section><h2><i>${n}</i>${t}</h2>${h}</section>`;
+ const html=`<div class="rp-top noprint"><button class="btn g sm" data-rc>${ic('l')} Volver</button><span class="sp"></span><button class="btn g sm" data-rt>Copiar resumen</button><button class="btn sm" data-rp>Imprimir o PDF</button></div>
+ <article class="rp">
+ <div class="rp-h"><img src="logo-ipuc.png" alt="Logo IPUC" onerror="this.remove()"><div><p>Iglesia Pentecostal Unida de Colombia · IPUC Carolina</p><h1>Informe del Comité de Jóvenes</h1><p>Periodo: <b>${fl(a)}</b> al <b>${fl(b)}</b> · Presentado a la junta local</p></div></div>
+ ${sec(1,'Resumen general',`<div class="ks">${K('Ingresos',money(ing),'color:var(--ok)')}${K('Egresos',money(egr),'color:var(--bad)')}${K('Resultado del periodo',money(ing-egr))}${K('Saldo en caja al '+fd(b),money(fin0))}${K('Ofrendas de sábados',money(ofT),'color:var(--gold-ink)')}${K('Recibieron el Espíritu Santo',es.length)}${K('Bautizados',bau.length)}${K('Tareas cumplidas',hech.length+' de '+(hech.length+pend.length))}</div>`)}
+ ${sec(2,'Información financiera',`<div class="ks" style="grid-template-columns:repeat(4,minmax(0,1fr))">${K('Saldo al iniciar',money(ini0))}${K('+ Ingresos',money(ing))}${K('− Egresos',money(egr))}${K('= Saldo al cerrar',money(fin0))}</div>
+  <div class="two-c"><div><h3>Ingresos por categoría</h3>${T(['Categoría','Valor'],cats('Ingreso').map(([k,v])=>[esc(k),money(v)]),'Sin ingresos en el periodo.')}</div><div><h3>Egresos por categoría</h3>${T(['Categoría','Valor'],cats('Egreso').map(([k,v])=>[esc(k),money(v)]),'Sin egresos en el periodo.')}</div></div>
+  <h3>Detalle de movimientos</h3>${T(['Fecha','Tipo','Concepto','Aportante / proveedor','Categoría','Valor'],mv.map(x=>[fd(x.fecha)+' '+x.fecha.slice(0,4),x.tipo,esc(x.concepto),esc(x.tercero||'—'),esc(x.cat||'—'),(x.tipo=='Ingreso'?'+':'−')+money(x.valor)]),'No hubo movimientos en el periodo.')}`)}
+ ${sec(3,'Ofrendas de los sábados',`<p class="mut">Registro informativo: estas ofrendas no se suman al saldo en caja del comité.</p>${T(['Sábado','Valor','Nota'],of.map(x=>[fl(x.fecha),money(x.valor),esc(x.nota||'—')]),'No se registraron ofrendas en el periodo.')}${of.length?`<div class="ks" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px">${K('Total',money(ofT),'color:var(--gold-ink)')}${K('Sábados registrados',of.length)}${K('Promedio por sábado',money(Math.round(ofT/of.length)))}</div>`:''}`)}
+ ${sec(4,'Votos mensuales',T(['Nombre','Compromiso mensual','Meses pagados','Total aportado'],vp.map(v=>[esc(v.nombre),+v.monto?money(v.monto):'Por definir',v.n,money(v.tot)]).concat(vp.length?[['<b>Total</b>','','<b>'+vp.reduce((s,v)=>s+v.n,0)+'</b>','<b>'+money(vp.reduce((s,v)=>s+v.tot,0))+'</b>']]:[]),'No hay votos registrados.'))}
+ ${sec(5,'Vida espiritual',`<div class="two-c"><div><h3>Recibieron el Espíritu Santo (${es.length})</h3>${T(['Nombre','Fecha'],es.map(j=>[esc(j.nombre),fl(j.fespiritu)]),'Nadie registrado en el periodo.')}</div><div><h3>Se bautizaron (${bau.length})</h3>${T(['Nombre','Fecha'],bau.map(j=>[esc(j.nombre),fl(j.fbautismo)]),'Nadie registrado en el periodo.')}</div></div>
+  <div class="ks" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px">${K('Jóvenes registrados',S.jov.length)}${K('Aún sin bautizar',S.jov.filter(j=>j.bautismo!='Sí').length,'color:var(--bad)')}${K('Aún sin el Espíritu Santo',S.jov.filter(j=>j.espiritu!='Sí').length,'color:var(--gold-ink)')}</div>
+  <h3>Nuevos jóvenes registrados (${nuevos.length})</h3>${T(['Nombre','Teléfono'],nuevos.map(j=>[esc(j.nombre),esc(j.telefono||'—')]),'Sin nuevos registros en el periodo.')}`)}
+ ${sec(6,'Tareas del comité',`<h3>Cumplidas (${hech.length})</h3>${T(['Tarea','Área','Responsable','Fecha'],hech.map(x=>[esc(x.titulo),esc(x.area||'—'),esc(x.resp||'—'),x.hecha_el?fd(x.hecha_el):(x.fecha?fd(x.fecha):'—')]),'No hay tareas cumplidas en el periodo.')}
+  <h3>Pendientes (${pend.length})</h3>${T(['Tarea','Área','Responsable','Fecha límite'],pend.map(x=>[esc(x.titulo),esc(x.area||'—'),esc(x.resp||'—'),x.fecha?(x.fecha<t?'<span style="color:var(--bad)">Vencida · '+fd(x.fecha)+'</span>':fd(x.fecha)):'—']),'No hay tareas pendientes.')}`)}
+ ${sec(7,'Cultos, actividades y anuncios',`<h3>Cultos (${cul.length})</h3>${T(['Fecha','Tema','Predicador(a)','Dinámica'],cul.map(x=>[fd(x.fecha)+' '+x.fecha.slice(0,4),esc(x.tema),esc(x.predicador||'—'),esc(x.dinamica||'—')]),'Sin cultos en el periodo.')}
+  <h3>Agenda (${age.length})</h3>${T(['Fecha','Actividad','Tipo'],age.map(x=>[fd(x.fecha),esc(x.texto),esc(x.tipo||'Nota')]),'Sin actividades anotadas en el periodo.')}
+  <h3>Plan de actividades</h3>${T(['Área','Actividad','Frecuencia','Estado'],[...S.acts].sort((x,y)=>(x.area+x.grupo).localeCompare(y.area+y.grupo)).map(x=>[esc(x.area)+' · '+esc(x.grupo||''),esc(x.titulo),esc(x.frec||x.rec||'—'),esc(x.estado||'Idea')]),'Sin actividades.')}
+  <h3>Anuncios publicados (${an.length})</h3>${T(['Fecha','Tipo','Título'],an.map(x=>[fd(x.fecha),esc(x.tipo),esc(x.titulo)]),'Sin anuncios en el periodo.')}`)}
+ <div class="firmas"><div><span></span>Presidente(a) del comité de jóvenes</div><div><span></span>Tesorero(a)</div><div><span></span>Recibido · Junta local</div></div>
+ <p class="firma">Generado el ${fl(t)} · <b>EG</b>Desarrollado por <strong>EG Aplicaciones</strong></p></article>`;
+ let r=$('#rep');if(!r){r=document.createElement('div');r.id='rep';document.body.appendChild(r)}r.innerHTML=html;r.classList.remove('hide');r.scrollTop=0;
+ const resumen=`*Informe Comité de Jóvenes · IPUC Carolina*\nPeriodo: ${fl(a)} al ${fl(b)}\n\n💰 Ingresos: ${money(ing)}\n💸 Egresos: ${money(egr)}\n📊 Resultado: ${money(ing-egr)}\n🏦 Saldo en caja: ${money(fin0)}\n🙏 Ofrendas de sábados: ${money(ofT)} (${of.length} sábados)\n🔥 Recibieron el Espíritu Santo: ${es.length}${es.length?' ('+es.map(j=>String(j.nombre).split(' ')[0]).join(', ')+')':''}\n💧 Bautizados: ${bau.length}\n👥 Jóvenes registrados: ${S.jov.length} (nuevos: ${nuevos.length})\n✅ Tareas cumplidas: ${hech.length} · pendientes: ${pend.length}\n⛪ Cultos: ${cul.length}`;
+ r.querySelector('[data-rc]').onclick=()=>r.classList.add('hide');
+ r.querySelector('[data-rp]').onclick=()=>{try{window.print()}catch(e){toast('Usa el menú del navegador › Imprimir')}};
+ r.querySelector('[data-rt]').onclick=()=>navigator.clipboard.writeText(resumen).then(()=>toast('Resumen copiado: pégalo en WhatsApp'),()=>toast('No se pudo copiar'))}
+
 /* ---------- INICIO ---------- */
 function vInicio(){const m=today().slice(0,7),mv=inM(m);const up=upcoming(14).slice(0,4);const al=alerts();const gc={};al.forEach(a=>gc[a.g]=(gc[a.g]||0)+1);
  const pend=S.tar.filter(t=>!t.hecha).sort((a,b)=>(a.fecha||'9').localeCompare(b.fecha||'9')),hech=S.tar.filter(t=>t.hecha);
@@ -388,17 +461,18 @@ function vInicio(){const m=today().slice(0,7),mv=inM(m);const up=upcoming(14).sl
  <div style="display:grid;gap:6px"><button class="btn w sm pos" data-mv="Ingreso">+ Ingreso</button><button class="btn w sm neg" data-mv="Egreso">− Egreso</button></div></div>
  <div class="kp"><div><span>Entró en ${MES[+m.slice(5)-1]}</span><b>${money(sum(mv,'Ingreso'))}</b></div><div><span>Salió</span><b>${money(sum(mv,'Egreso'))}</b></div><div><span>Tareas pendientes</span><b>${pend.length}</b></div></div></div>
  ${ofrCard()}
+ <button class="card alrt" data-inf><span class="bx" style="background:var(--pri2);color:var(--pri);border-color:var(--line)">${ic('doc')}</span><span class="sp"><b>Informe para la junta</b><span class="mut">Finanzas, ofrendas, vida espiritual, tareas y actividades del periodo que elijas</span></span>${ic('r')}</button>
  <div class="card"><div class="hd"><span class="hi">${ic('cal')}</span><h3>Próximos 14 días</h3><button class="btn g sm" data-go="cal">${ic('cal')} Agenda</button></div>
  ${up.length?up.map(x=>`<div class="li">${kico(x)}<div class="tx"><b>${esc(x.t)}</b><span class="mut">${wd(x.d)} ${fd(x.d)}${x.s?' · '+esc(x.s):''}</span></div></div>`).join(''):'<div class="empty">Nada agendado en estos días.</div>'}</div>
  <div class="card"><div class="hd"><span class="hi">${ic('task')}</span><h3>Tareas</h3><div class="seg" style="flex:none"><button data-tf="p" aria-pressed="${tF=='p'}">Pendientes ${pend.length}</button><button data-tf="h" aria-pressed="${tF=='h'}">Hechas ${hech.length}</button></div><button class="ib" data-nt aria-label="Nueva tarea">${ic('plus')}</button></div>
  ${list.length?list.map(t=>{const late=!t.hecha&&t.fecha&&t.fecha<today();return`<div class="li ${t.hecha?'done':''}"><button class="ck ${t.hecha?'on':''}" data-ck="${esc(t.id)}" aria-label="Marcar">${t.hecha?ic('chk'):''}</button><div class="tx" data-et="${esc(t.id)}"><b>${esc(t.titulo)}</b><span class="mut">${t.fecha?(late?'<span class="tag r">Vencida</span> ':'')+fd(t.fecha):'Sin fecha'}${t.resp?' · '+esc(t.resp):''}</span></div></div>`}).join(''):`<div class="empty">${tF=='p'?'¡Todo al día!':'Aún no hay tareas hechas.'}</div>`}
  ${(tF=='p'?pend:hech).length>8?`<div class="mut" style="padding-top:6px">+${(tF=='p'?pend:hech).length-8} más</div>`:''}</div>`}
-function wInicio(m){wireOfr(m);m.querySelector('[data-al]')?.addEventListener('click',alertSheet);
+function wInicio(m){m.querySelector('[data-inf]')?.addEventListener('click',informeSheet);wireOfr(m);m.querySelector('[data-al]')?.addEventListener('click',alertSheet);
  m.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>movForm({tipo:b.dataset.mv}));
  m.querySelector('[data-go]').onclick=()=>{tab='cal';nav();render(true)};
  m.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{tF=b.dataset.tf;render(true)});
  m.querySelector('[data-nt]').onclick=()=>tareaForm({});
- m.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const t=S.tar.find(x=>x.id==b.dataset.ck);const{id,...d}=t;put('tareas',id,{...d,hecha:!t.hecha})});
+ m.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const t=S.tar.find(x=>x.id==b.dataset.ck);const{id,...d}=t;put('tareas',id,{...d,hecha:!t.hecha,hecha_el:!t.hecha?today():null})});
  m.querySelectorAll('[data-et]').forEach(b=>b.onclick=()=>tareaForm(S.tar.find(x=>x.id==b.dataset.et)))}
 function tareaForm(t){form(t.id?'Editar tarea':'Nueva tarea',[['titulo','Tarea','text',1],['fecha','Fecha límite','date'],['resp','Responsable'],['area','Área','sel',['General','Espiritual','Social','Finanzas','Aseo','Campamento']]],t,
  o=>{const{id,...d}=t;return put('tareas',t.id||uid(),{...d,...o,hecha:!!t.hecha})},t.id&&(()=>del('tareas',t.id)))}
@@ -416,6 +490,7 @@ function vFin(){const mv=inM(finM).sort((a,b)=>b.fecha.localeCompare(a.fecha)),i
  <div class="row" style="margin-top:10px"><div class="bars sp">${ms.map(x=>`<div class="bar ${x.m==finM?'cur':''}"><span>${MES[+x.m.slice(5)-1].slice(0,3)}</span><div class="b"><i style="width:${x.i/mx*100}%;background:var(--in)"></i><i style="width:${x.e/mx*100}%;background:var(--out)"></i></div></div>`).join('')}</div></div>
  <div class="lg" style="margin-top:6px"><span><i style="background:var(--in)"></i>Ingresos</span><span><i style="background:var(--out)"></i>Egresos</span><span class="sp"></span><span>Saldo total <b style="color:var(--ink)">${money(saldo())}</b></span></div>
  ${Object.keys(cats).length?`<div class="chips" style="margin-top:8px">${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const[t,c]=k.split('|');return`<span class="tag ${t=='Ingreso'?'gr':'r'}">${esc(c)} ${money(v)}</span>`}).join('')}</div>`:''}</div>
+ <button class="btn g" data-inf style="min-height:44px">${ic('doc')} Informe para la junta (PDF)</button>
  <div class="row"><button class="btn in sp" data-mv="Ingreso">+ Ingreso</button><button class="btn out sp" data-mv="Egreso">− Egreso</button></div>
  <div class="seg"><button data-fs="mov" aria-pressed="${finSeg=='mov'}">Movimientos (${mv.length})</button><button data-fs="votos" aria-pressed="${finSeg=='votos'}">Votos mensuales</button><button data-fs="cfg" aria-pressed="${finSeg=='cfg'}">Ajustes</button></div>
  <div class="card">${finSeg=='mov'?(mv.length?mv.map(x=>`<div class="li" data-em="${esc(x.id)}"><div class="tx"><b>${esc(x.concepto)}</b><span class="mut">${fd(x.fecha)}${x.tercero?' · '+esc(x.tercero):''} · ${esc(x.cat||'')}</span></div><span class="amt ${x.tipo=='Ingreso'?'in':'out'}">${x.tipo=='Ingreso'?'+':'−'}${money(x.valor)}</span></div>`).join(''):'<div class="empty">Sin movimientos este mes.</div>'):finSeg=='votos'?vVotos():vCfg()}</div>`}
@@ -429,7 +504,7 @@ function vCfg(){return`<div class="hd"><h3>Color de la app</h3><span class="mut"
  ${S.com.map(c=>`<div class="li"><span class="av">${esc(ini(c.email))}</span><div class="tx"><b>${esc(c.email)}</b></div>${c.email!=ME?`<button class="btn g sm" data-rc="${esc(c.email)}">Quitar</button>`:'<span class="tag">Tú</span>'}</div>`).join('')}
  <form class="row" id="comf" style="margin-top:8px"><input class="srch" name="email" type="email" required placeholder="correo@ejemplo.com"><button class="btn">Agregar</button></form>
  <button class="btn g" id="out" style="width:100%;margin-top:14px">Cerrar sesión</button>`}
-function wFin(m){
+function wFin(m){m.querySelector('[data-inf]')?.addEventListener('click',informeSheet);
  m.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{finM=addM(finM,+b.dataset.m);render(true)});
  m.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>movForm({tipo:b.dataset.mv,fecha:finM==today().slice(0,7)?today():finM+'-01'}));
  m.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{finSeg=b.dataset.fs;render(true);$('#main [data-fs]').closest('.seg').scrollIntoView({block:'start',behavior:'smooth'})});
@@ -625,7 +700,7 @@ function alertSheet(){const al=alerts(),gs=[...new Set(al.map(a=>a.g))];
  <div class="card" style="margin-top:14px;background:var(--bg)"><div class="hd"><h3>Alarmas en el celular</h3></div>
  <p class="mut" style="margin:0 0 10px"><b style="color:var(--ink)">Activar avisos</b>: te llegan al celular los cumpleaños del día y los anuncios. <b style="color:var(--ink)">Agregar al calendario</b>: alarmas de tareas, cultos y cumpleaños el día antes a las 9 a. m. y el mismo día a las 7 a. m.</p>
  <div class="row" style="flex-wrap:wrap"><button class="btn sp" id="ics">Agregar al calendario</button><button class="btn g sp" id="ntf">${'Notification' in window&&Notification.permission=='granted'?'Avisos activados':'Activar avisos'}</button></div></div>`);
- p.querySelectorAll('[data-hc]').forEach(b=>b.onclick=async()=>{const t=S.tar.find(x=>x.id==b.dataset.hc);const{id,...d}=t;await put('tareas',id,{...d,hecha:true});alertSheet()});
+ p.querySelectorAll('[data-hc]').forEach(b=>b.onclick=async()=>{const t=S.tar.find(x=>x.id==b.dataset.hc);const{id,...d}=t;await put('tareas',id,{...d,hecha:true,hecha_el:today()});alertSheet()});
  p.querySelectorAll('[data-vj]').forEach(b=>b.onclick=()=>jovForm(S.jov.find(x=>x.id==b.dataset.vj)));
  p.querySelector('#ics').onclick=downloadICS;
  p.querySelector('#ntf').onclick=async e=>{const box=e.currentTarget.parentElement;LS.set('ipuc-ntf',{});await activarPush(box,'comite');notify()};
