@@ -626,12 +626,21 @@ async function activarPush(box,rol='joven'){const msg=t=>{box.innerHTML=`<p clas
   if(error&&error.code!='23505')throw error;LS.set('ipuc-push',1);msg('<b style="color:var(--in)">Notificaciones activadas.</b> Te llegarán los anuncios del comité.');ping()}
  catch(e){msg('No se pudieron activar las notificaciones. Intenta de nuevo más tarde.')}}
 
-let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;const b=document.querySelector('#instbox');if(b){b.innerHTML=instalarHtml();wireBip(b)}});
+addEventListener('appinstalled',()=>{LS.set('ipuc-instalada',1);toast('¡App instalada! Ábrela desde tu pantalla de inicio')});
+/* ventana para instalar la app al entrar (se puede cerrar con la X o "Ahora no") */
+function pedirInstalar(){if(standalone||LS.get('ipuc-instalada',0))return;const no=LS.get('ipuc-inst-no',0);if(Date.now()-no<3*864e5)return;
+ setTimeout(()=>{if(!$('#sh').classList.contains('hide'))return;
+  const cerrar=()=>{LS.set('ipuc-inst-no',Date.now());close()};
+  const p=sheet('Instala la app',`<div class="row" style="gap:14px;align-items:center;margin-bottom:12px"><img src="icon-192.png" alt="" style="width:56px;height:56px;border-radius:14px;box-shadow:var(--sh-2)" onerror="this.remove()"><div><b style="font:700 17px var(--h);color:var(--pri);display:block">Jóvenes IPUC Carolina</b><span class="mut">Ábrela más rápido desde tu pantalla de inicio y recibe los avisos al instante.</span></div></div>
+  <div class="card" id="instbox" style="background:var(--pri2);box-shadow:none">${instalarHtml()}</div>
+  <button class="btn g" data-no style="width:100%;margin-top:14px;min-height:46px">Ahora no</button>`);
+  wireBip(p);p.querySelector('[data-no]').onclick=cerrar;p.querySelector('[data-x]').onclick=cerrar},1500)}
 const devId=()=>{let d=LS.get('ipuc-dev',null);if(!d){d=uid()+uid();LS.set('ipuc-dev',d)}return d};
 function ping(){if(!db)return;const me=LS.get('ipuc-reg',{});db.rpc('ping',{p_dispositivo:devId(),p_joven:me.id||null,p_nombre:me.nombre||null,p_modo:standalone?'app':'web',p_push:!!(LS.get('ipuc-push',0)&&'Notification' in window&&Notification.permission=='granted')}).then(()=>{},()=>{})}
 function instalarHtml(){if(standalone)return'<p class="mut" style="margin:0"><b style="color:var(--in)">Ya tienes la app instalada.</b></p>';
  if(bip)return'<button class="btn" data-bip style="width:100%">Instalar ahora</button>';
- if(isIOS)return'<ol class="steps"><li><span>En Safari toca <b>Compartir</b> (el cuadro con la flecha hacia arriba).</span></li><li><span>Elige <b>Agregar a pantalla de inicio</b> y toca <b>Agregar</b>.</span></li><li><span>Abre la app desde el nuevo ícono.</span></li></ol>';
+ if(isIOS)return'<ol class="steps"><li><span>Toca <b>Compartir</b> (el cuadro con la flecha hacia arriba ⬆︎), abajo en Safari o arriba en Chrome.</span></li><li><span>Elige <b>Agregar a pantalla de inicio</b> y toca <b>Agregar</b>.</span></li><li><span>Abre la app desde el nuevo ícono.</span></li></ol>';
  return'<ol class="steps"><li><span>Toca el menú <b>⋮</b> del navegador.</span></li><li><span>Elige <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</span></li><li><span>Abre la app desde el nuevo ícono.</span></li></ol>'}
 function wireBip(root){root.querySelector('[data-bip]')?.addEventListener('click',async()=>{if(!bip)return;bip.prompt();const r=await bip.userChoice;bip=null;if(r.outcome=='accepted'){toast('¡Listo! Abre la app desde tu pantalla de inicio');close()}})}
 function ventana(l){const vistos=LS.get('ipuc-vent',[]);const a=l.find(x=>x.ventana&&!vistos.includes(x.id));if(!a)return;
@@ -656,7 +665,7 @@ async function mural(gracias){$('#app').classList.add('hide');$('#reg').classLis
   c.querySelector('#cumple').innerHTML=`<div class="card" style="margin-bottom:12px;background:var(--gold-soft);border-color:#EAD9AE;box-shadow:none"><div class="hd"><span class="hi" style="background:#fff;color:var(--gold-ink)">${ic('cake')}</span><h3>Cumpleaños</h3></div>
   ${hoy.length?`<p style="margin:0 0 6px;font:700 17px var(--h);color:var(--pri)">¡Hoy cumple${hoy.length>1?'n':''} ${hoy.map(x=>esc(x.nombre)).join(' y ')}! 🎉</p><p class="mut" style="margin:0 0 8px">Escríbele${hoy.length>1?'s':''} y celébralo${hoy.length>1?'s':''} hoy.</p>`:''}
   ${prox.length?`<span class="mut">Próximos</span><div class="chips" style="margin-top:6px">${prox.map(x=>`<span class="tag" style="background:#fff">${esc(x.nombre)} · ${x.d==plusD(t,1)?'mañana':wd(x.d)+' '+fd(x.d)}</span>`).join('')}</div>`:''}</div>`}).catch(()=>{});
- const{data}=await db.from('anuncios').select('*').order('creado',{ascending:false}).limit(30);const all=data||[],l=all.filter(a=>a.tipo!='Instalar app');setTimeout(()=>ventana(all),400);
+ const{data}=await db.from('anuncios').select('*').order('creado',{ascending:false}).limit(30);const all=data||[],l=all.filter(a=>a.tipo!='Instalar app');setTimeout(()=>{ventana(all);pedirInstalar()},400);
  c.querySelector('#anl').innerHTML=l.length?l.map(a=>`<div class="li" style="align-items:flex-start;padding:14px 0"><div class="tx"><span class="tag">${esc(a.tipo)}</span> <span class="mut">${fd(a.fecha)}</span><b style="font:700 17px/1.25 var(--h);color:var(--pri);margin:6px 0 2px">${esc(a.titulo)}</b>${a.cuerpo?`<span style="white-space:pre-line;font-size:15px">${esc(a.cuerpo)}</span>`:''}${mediaHtml(a)}</div></div>`).join(''):'<div class="empty">Aún no hay anuncios. Cuando el comité publique algo, aparecerá aquí.</div>'}
 function showRegistro(){$('#app').classList.add('hide');$('#reg').classList.remove('hide');$('#rt').textContent='Únete a los jóvenes';const c=$('#regc');
  const H={nombre:'¿Cómo te llamas?',cedula:'Tu número de cédula o tarjeta de identidad',nacimiento:'¿Cuándo naciste?',telefono:'Tu número de celular (WhatsApp)',direccion:'¿Dónde vives?',eps:'¿A qué EPS perteneces?',bautismo:'¿Estás bautizado(a)?',fbautismo:'¿Cuándo te bautizaste?',espiritu:'¿Has recibido el Espíritu Santo?',fespiritu:'¿Cuándo recibiste el Espíritu Santo?',servicio:'¿Estás activo(a) en algún servicio de la iglesia?',cual:'¿En qué servicio?'};
@@ -715,7 +724,7 @@ async function start(){
  if(!ok)return showLogin('Tu correo ('+ME+') aún no está en el comité. Pide a un miembro que lo agregue en Finanzas › Ajustes.');
  $('#reg').classList.add('hide');$('#app').classList.remove('hide');
  try{const t=localStorage.getItem('ipuc-tab');if(t&&TABS.some(x=>x[0]==t))tab=t}catch(e){}
- nav();render(true);await Promise.all(Object.keys(COL).map(load));render(true);
+ nav();render(true);await Promise.all(Object.keys(COL).map(load));render(true);pedirInstalar();
  $('#bell').onclick=alertSheet;setInterval(()=>{if(['inicio','anun'].includes(tab)&&$('#sh').classList.contains('hide'))render()},60000);notify();setInterval(notify,30*60*1000);
  if(!subs){subs=true;db.channel('ipuc').on('postgres_changes',{event:'*',schema:'public'},p=>load(p.table)).subscribe()}}
 start();
