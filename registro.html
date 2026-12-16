@@ -452,7 +452,7 @@ function vMetas(){const l=[...S.metas].sort((a,b)=>(a.estado=='Cumplida')-(b.est
   ${ap.length?`<h4>Aportes</h4>${ap.slice(0,15).map(x=>`<div class="li" data-em="${esc(x.id)}"><div class="tx"><b>${esc(x.tercero||x.concepto)}</b><span class="mut">${fd(x.fecha)} · ${esc(x.cat||'')}</span></div><span class="amt in">+${money(x.valor)}</span></div>`).join('')}`:'<p class="mut">Aún no hay aportes para esta meta.</p>'}</details></div>`}).join('')||'<div class="empty">Aún no hay metas. Crea una, por ejemplo: “Compra de batería electrónica · $6.000.000”.</div>'}`}
 function metaForm(mt){const st={keep:imgsOf(mt),add:[],del:[]};const nid=mt.id||uid();
  const p=form(mt.id?'Editar meta':'Nueva meta',[['nombre','Objetivo','text',1],['meta','Valor de la meta (COP)','number',1],['fecha_limite','Fecha límite (opcional)','date'],['descripcion','Descripción (opcional)','area'],['estado','Estado','sel',['Activa','Cumplida','Pausada']]],{estado:'Activa',...mt},
-  async o=>{const{id,...d}=mt;const imgs=await subirFotos(nid,st);return put('metas',nid,{...d,...o,meta:+o.meta||0,imagenes:imgs})},mt.id&&(async()=>{const rm=imgsOf(mt).filter(x=>x.path).map(x=>x.path);if(rm.length)await db.storage.from('anuncios').remove(rm);await del('metas',mt.id)}),
+  async o=>{const{id,...d}=mt;const imgs=await subirFotos(nid,st);return put('metas',nid,{...d,...o,meta:+o.meta||0,imagenes:imgs})},mt.id&&(async()=>{const rm=imgsOf(mt).filter(x=>x.path).map(x=>x.path);if(rm.length)await db.storage.from('anuncios').remove(rm);await db.from('meta_votos').delete().eq('meta_id',mt.id);await load('meta_votos');await del('metas',mt.id)}),
   `<label>Fotos de la meta<div id="mfotos" class="ths"></div></label>`);metaFotos(p,mt,st)}
 function mvotForm(v,mt){form(v.id?'Editar voto':'Voto para: '+(mt?.nombre||''),[['nombre','Nombre de quien hace el voto','text',1],['monto','Valor prometido (COP)','number',1],['nota','Nota (opcional)']],v,o=>{const{id,...d}=v;return put('meta_votos',v.id||uid(),{...d,...o,meta_id:v.meta_id||mt.id,monto:+o.monto||0})},v.id&&(()=>del('meta_votos',v.id)))}
 function wMetas(m){wireZoom(m);m.querySelectorAll('[data-pmet]').forEach(b=>b.onclick=()=>publicarMeta(S.metas.find(x=>x.id==b.dataset.pmet)));m.querySelectorAll('[data-dmeta]').forEach(d=>d.addEventListener('toggle',()=>d.open?metaOpen.add(d.dataset.dmeta):metaOpen.delete(d.dataset.dmeta)));m.querySelector('[data-nmeta]')?.addEventListener('click',()=>metaForm({}));
@@ -475,7 +475,7 @@ function metaFotos(p,mt,state){const box=p.querySelector('#mfotos');const draw=(
   box.querySelectorAll('[data-ra]').forEach(b=>b.onclick=()=>{state.add.splice(+b.dataset.ra,1);draw()});
   box.querySelector('input').onchange=e=>{state.add.push(...[...e.target.files].filter(f=>f.type.startsWith('image/')));draw()}};draw()}
 async function subirFotos(id,state){const out=[...state.keep];for(const f of state.add){const blob=await shrink(f),path='metas/'+id+'-'+uid()+'.jpg';
-  const up=await db.storage.from('anuncios').upload(path,blob,{contentType:blob.type||'image/jpeg',upsert:true});if(up.error){toast('No se pudo subir una foto');continue}
+  const up=await db.storage.from('anuncios').upload(path,blob,{contentType:blob.type||'image/jpeg',upsert:true});if(up.error){toast('No se pudo subir una foto: '+up.error.message);continue}
   out.push({url:db.storage.from('anuncios').getPublicUrl(path).data.publicUrl,path})}
  const rm=state.del.filter(x=>x.path).map(x=>x.path);if(rm.length)await db.storage.from('anuncios').remove(rm);return out}
 
@@ -510,7 +510,7 @@ function chatSheet(){const p=sheet('Chat del comité',`<div id="con">${chatOnlin
   const f=p.querySelector('#cnf');f.n.focus();f.onsubmit=e=>{e.preventDefault();const n=f.n.value.trim();if(n)LS.set('ipuc-nombre',n);pingComite();chatSheet()}};
  p.querySelector('.crow').onsubmit=async e=>{e.preventDefault();const t=tx.value.trim();if(!t&&!chatImg)return;const btn=p.querySelector('.crow .btn');btn.disabled=true;const id=uid();let md={};
   if(chatImg){const blob=await shrink(chatImg),ext=(blob.type.split('/')[1]||'jpg').replace(/[^a-z0-9]/g,''),path='chat/'+id+'.'+ext;
-   const up=await db.storage.from('anuncios').upload(path,blob,{contentType:blob.type,upsert:true});if(up.error){toast('No se pudo subir la imagen');btn.disabled=false;return}
+   const up=await db.storage.from('anuncios').upload(path,blob,{contentType:blob.type,upsert:true});if(up.error){toast('No se pudo subir la imagen: '+up.error.message);btn.disabled=false;return}
    md={img_url:db.storage.from('anuncios').getPublicUrl(path).data.publicUrl,img_path:path}}
   const rp=chatReply?{reply_to:chatReply.id,reply_txt:chatReply.txt}:{};const{error}=await db.from('chat').insert({id,email:ME,nombre:miNombre(),texto:t,...md,...rp});btn.disabled=false;
   if(error){toast('No se pudo enviar: '+error.message);return}tx.value='';chatImg=null;fi.value='';showImg();setReply(null);await load('chat');tx.focus()};
