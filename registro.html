@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
 <title>Jóvenes IPUC Carolina</title>
 <meta name="claude:search" content="App de gestión para el comité de jóvenes de una iglesia: saldo de caja, ingresos y egresos con reporte mensual, tareas, calendario, actividades espirituales y sociales, registro de jóvenes y envío de mensajes por WhatsApp y SMS. Tiene un formulario público de registro y un panel privado para el comité. Diseño institucional azul marino con detalles dorados, pensado para el celular y el computador.">
 <link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
@@ -39,7 +39,8 @@
 :root[data-tema=arena]{--navy:#7A5C2E;--deep:#58411F;--mid:#977443;--soft:#F5EFE4}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input,select,textarea{font-size:16px!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--h);margin:0;line-height:1.15;color:inherit;letter-spacing:-.2px}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -318,6 +319,7 @@ ol.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
+<script>['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});let _lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-_lt<300&&!e.target.closest('input,textarea,select'))e.preventDefault();_lt=n},{passive:false});</script>
 <script>
 document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="'+(/registro/i.test(location.pathname)?'manifest.json':'manifest-comite.json')+'">');
 </script>
